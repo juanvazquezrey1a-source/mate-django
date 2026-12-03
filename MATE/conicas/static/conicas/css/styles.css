@@ -1,0 +1,96 @@
+:root {
+  --bg-card: #0c1733;
+  --accent: #2563eb;
+  --accent-hover: #1d4ed8;
+  --text: #f8fafc;
+  --muted: #cbd5e1;
+  --border: rgba(148, 163, 184, 0.25);
+}
+
+*, *::before, *::after {
+  box-sizing: border-box !important;
+  max-width: 100%;
+}
+
+html, body {
+  margin: 0 !important;
+  padding: 0 !important;
+  width: 100%;
+  overflow-x: hidden;
+  font-family: system-ui, -apple-system, "Segoe UI", Roboto, sans-serif;
+  background: linear-gradient(180deg, #0b2254 0%, #09152e 45%, #071024 100%) !important;
+  color: var(--text) !important;
+}
+
+header, nav, .navbar, .nav, .topbar, .menu {
+  display: flex !important;
+  flex-wrap: wrap !important;
+  align-items: center !important;
+  justify-content: space-between !important;
+  gap: 12px 20px !important;
+  padding: 14px 24px !important;
+  background: rgba(11, 25, 54, 0.95) !important;
+  border-bottom: 1px solid var(--border) !important;
+}
+
+header ul, nav ul, .navbar ul, .nav ul, .menu ul {
+  list-style: none !important;
+  margin: 0 !important;
+  padding: 0 !important;
+  display: flex !important;
+  flex-direction: row !important;
+  flex-wrap: wrap !important;
+  align-items: center !important;
+  gap: 6px 14px !important;
+}
+
+header li, nav li, .navbar li, .nav li, .menu li {
+  list-style: none !important;
+  display: inline-flex !important;
+  align-items: center !important;
+  margin: 0 !important;
+  padding: 0 !important;
+}
+
+header a, nav a, .navbar a, .nav a, .menu a {
+  display: inline-flex !important;
+  align-items: center !important;
+  white-space: nowrap !important;
+  color: var(--text) !important;
+  font-weight: 500;
+  padding: 7px 14px !important;
+  border-radius: 999px !important;
+  text-decoration: none;
+}
+
+header a:hover, nav a:hover, .navbar a:hover, .nav a:hover, .menu a:hover {
+  background: rgba(37, 99, 235, 0.35) !important;
+}
+
+main, .container, .wrapper, section, article, .card, .tarjeta {
+  width: 100%;
+  max-width: 1160px !important;
+  margin-left: auto !important;
+  margin-right: auto !important;
+  overflow-wrap: break-word !important;
+  word-wrap: break-word !important;
+}
+
+p, h1, h2, h3, h4, div, span {
+  overflow-wrap: break-word !important;
+  word-wrap: break-word !important;
+}
+
+button, .btn, input[type="submit"], a.button {
+  background: var(--accent) !important;
+  color: #ffffff !important;
+  border: 1px solid rgba(255, 255, 255, 0.14) !important;
+  border-radius: 999px !important;
+  padding: 8px 16px !important;
+  font-weight: 600;
+  cursor: pointer;
+}
+
+button:hover, .btn:hover, input[type="submit"]:hover, a.button:hover {
+  background: var(--accent-hover) !important;
+}
