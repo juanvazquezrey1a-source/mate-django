@@ -1,0 +1,417 @@
+{% extends 'conicas/base.html' %}
+{% load static %}
+
+{% block title %}Matemáticas | Qué Son y Cómo se Fueron Creando{% endblock %}
+
+{% block content %}
+<style>
+    
+
+    .inicio-grid-bg {
+        position: relative;
+    }
+
+    .inicio-grid-bg::before {
+        content: "";
+        position: fixed;
+        inset: 0;
+        background-image:
+            linear-gradient(rgba(148, 163, 184, 0.045) 1px, transparent 1px),
+            linear-gradient(90deg, rgba(148, 163, 184, 0.045) 1px, transparent 1px);
+        background-size: 46px 46px;
+        pointer-events: none;
+        z-index: 0;
+    }
+
+    .inicio-grid-bg > * {
+        position: relative;
+        z-index: 1;
+    }
+
+    .inicio-grid-bg .hero {
+        padding-top: 4.5rem;
+        padding-bottom: 3.5rem;
+        border-radius: 28px;
+        margin-top: 1.5rem;
+        background: linear-gradient(135deg, rgba(15, 23, 42, 0.72), rgba(23, 32, 58, 0.48));
+        border: 1px solid rgba(148, 163, 184, 0.14);
+        box-shadow: 0 24px 60px rgba(2, 6, 23, 0.55);
+        backdrop-filter: blur(10px);
+    }
+
+    .inicio-grid-bg .card {
+        background: linear-gradient(160deg, rgba(17, 26, 48, 0.84), rgba(11, 17, 34, 0.9)) !important;
+        border: 1px solid rgba(148, 163, 184, 0.14) !important;
+        border-top: 4px solid var(--accent, var(--primary)) !important;
+        box-shadow: 0 14px 32px rgba(2, 6, 23, 0.42);
+        backdrop-filter: blur(8px);
+        transition: transform 0.25s ease, box-shadow 0.25s ease, border-color 0.25s ease;
+    }
+
+    .inicio-grid-bg .card:hover {
+        transform: translateY(-5px);
+        box-shadow: 0 20px 42px rgba(2, 6, 23, 0.65);
+        border-color: rgba(125, 211, 252, 0.32) !important;
+    }
+</style>
+
+<div class="inicio-grid-bg">
+<section id="inicio" class="hero">
+    <div class="hero-content">
+        <span class="badge">Historia, Filosofía y Evolución</span>
+        <h1>¿Qué son las <span>Matemáticas</span> y cómo se fueron creando?</h1>
+        <p>
+            Las matemáticas son la ciencia formal que estudia los patrones, cantidades,
+            estructuras, relaciones lógicas, espacio y cambio. No nacieron como un libro
+            cerrado: surgieron poco a poco cuando las personas necesitaron contar animales o
+            cosechas, repartir raciones, medir terrenos tras crecidas de ríos, construir
+            edificios, llevar calendarios astronómicos y resolver problemas de comercio.
+            Con los siglos pasaron de cuentas prácticas a lenguajes simbólicos y
+            demostraciones rigurosas.
+        </p>
+        <p style="margin-top: -1rem;">
+            A diferencia de la física o la biología, que comprueban sus hipótesis mediante
+            experimentos en el mundo físico, las matemáticas parten de definiciones y
+            axiomas para construir verdades deductivas; sin embargo, ese mismo rigor las vuelve
+            indispensables para entender la naturaleza, la economía, la ingeniería y la
+            computación.
+        </p>
+        <div class="hero-buttons">
+            <a href="#que-son" class="btn-primary">¿Qué son?</a>
+            <a href="#historia" class="btn-secondary">Cómo se crearon</a>
+            <a href="#ramas" class="btn-secondary">Ramas principales</a>
+            <a href="{% url 'catalogo_temas' %}" class="btn-secondary">Explorar Temas</a>
+            <a href="{% url 'simulador' %}" class="btn-secondary">Simulador</a>
+        </div>
+    </div>
+</section>
+
+<section id="que-son" class="section-container">
+    <h2 class="section-title">¿Qué son las Matemáticas?</h2>
+    <p class="section-subtitle">
+        Son una disciplina que combina intuición, lógica, simbolismo y demostración para entender y modelar el mundo.
+    </p>
+
+    <div class="cards-grid">
+        <article class="card" style="--accent: #38bdf8;">
+            <img class="historia-img" alt="Patrones y simetría" src="data:image/svg+xml;utf8,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 400 180'%3E%3Crect width='400' height='180' fill='%230b1326'/%3E%3Ccircle cx='110' cy='90' r='50' fill='none' stroke='%2338bdf8' stroke-width='3'/%3E%3Ccircle cx='145' cy='90' r='50' fill='none' stroke='%23a855f7' stroke-width='3'/%3E%3Cpolygon points='270,40 325,135 215,135' fill='none' stroke='%2310b981' stroke-width='3'/%3E%3C/svg%3E">
+            <div class="card-header">
+                <h3>Ciencia de Patrones y Estructuras</h3>
+                <span class="eccentricity">Esencia</span>
+            </div>
+            <p class="card-desc">
+                Buscan regularidades en los números, las figuras, las funciones y los conjuntos.
+                Cuando descubres un patrón, puedes predecir resultados sin tener que probar caso por caso.
+            </p>
+            <div class="dato-destacado">
+                <strong>Idea clave:</strong> Abstraer lo esencial de un problema para aplicarlo en situaciones parecidas.
+            </div>
+        </article>
+
+        <article class="card" style="--accent: #a855f7;">
+            <img class="historia-img" alt="Lógica y ecuaciones" src="data:image/svg+xml;utf8,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 400 180'%3E%3Crect width='400' height='180' fill='%230b1326'/%3E%3Cline x1='50' y1='130' x2='350' y2='50' stroke='%23a855f7' stroke-width='3'/%3E%3Ccircle cx='130' cy='108' r='6' fill='%2338bdf8'/%3E%3Ccircle cx='210' cy='87' r='6' fill='%2338bdf8'/%3E%3Ccircle cx='290' cy='66' r='6' fill='%2338bdf8'/%3E%3C/svg%3E">
+            <div class="card-header">
+                <h3>Lenguaje Preciso y Razonamiento</h3>
+                <span class="eccentricity">Método</span>
+            </div>
+            <p class="card-desc">
+                Usan símbolos, definiciones claras y deducción lógica para que una afirmación quede
+                demostrada con certeza, no solo por corazonada o coincidencia.
+            </p>
+            <div class="dato-destacado">
+                <strong>Idea clave:</strong> Si las premisas son verdaderas y el paso lógico es válido, la conclusión se sostiene.
+            </div>
+        </article>
+
+        <article class="card" style="--accent: #10b981;">
+            <img class="historia-img" alt="Aplicaciones reales" src="data:image/svg+xml;utf8,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 400 180'%3E%3Crect width='400' height='180' fill='%230b1326'/%3E%3Crect x='70' y='100' width='45' height='50' fill='%2310b981' opacity='0.8'/%3E%3Crect x='135' y='70' width='45' height='80' fill='%2338bdf8' opacity='0.8'/%3E%3Crect x='200' y='45' width='45' height='105' fill='%23a855f7' opacity='0.8'/%3E%3Cpath d='M275,130 Q310,40 350,120' fill='none' stroke='%23f43f5e' stroke-width='3'/%3E%3C/svg%3E">
+            <div class="card-header">
+                <h3>Modelo para la Ciencia y la Vida</h3>
+                <span class="eccentricity">Impacto</span>
+            </div>
+            <p class="card-desc">
+                Permiten describir trayectorias, calcular áreas y presupuestos, analizar datos,
+                diseñar estructuras, cifrar información y entrenar algoritmos modernos.
+            </p>
+            <div class="dato-destacado">
+                <strong>Idea clave:</strong> Un modelo matemático simplifica la realidad para poder calcular y decidir.
+            </div>
+        </article>
+    </div>
+</section>
+
+<section id="historia" class="section-container" style="padding-top: 1rem;">
+    <h2 class="section-title">¿Cómo se fueron creando las Matemáticas?</h2>
+    <p class="section-subtitle">
+        Cada época resolvió límites anteriores y creó herramientas nuevas que impulsaron las siguientes etapas.
+    </p>
+
+    <div class="cards-grid">
+        <article class="card" style="--accent: #38bdf8;">
+            <img class="historia-img" alt="Conteo y civilizaciones antiguas" src="data:image/svg+xml;utf8,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 400 180'%3E%3Crect width='400' height='180' fill='%230b1326'/%3E%3Cline x1='90' y1='45' x2='90' y2='135' stroke='%2338bdf8' stroke-width='5'/%3E%3Cline x1='120' y1='45' x2='120' y2='135' stroke='%2338bdf8' stroke-width='5'/%3E%3Cline x1='150' y1='45' x2='150' y2='135' stroke='%2338bdf8' stroke-width='5'/%3E%3Cline x1='180' y1='45' x2='180' y2='135' stroke='%2338bdf8' stroke-width='5'/%3E%3Cline x1='75' y1='120' x2='195' y2='60' stroke='%23f59e0b' stroke-width='4'/%3E%3Crect x='245' y='60' width='80' height='60' rx='6' fill='none' stroke='%2394a3b8' stroke-width='2.5'/%3E%3C/svg%3E">
+            <div class="card-header">
+                <h3>1. Conteo, Tablillas y Agrimensura</h3>
+                <span class="eccentricity">Antigüedad</span>
+            </div>
+            <p class="card-desc">
+                Primero se contó con marcas y fichas de arcilla. En Mesopotamia y Egipto se desarrollaron
+                sistemas numéricos, fracciones prácticas, tablas de multiplicar, cálculo de áreas y
+                volúmenes para repartir tierras, construir templos y medir el tiempo. En China y
+                Mesoamérica también florecieron sistemas numéricos y calendarios astronómicos precisos.
+            </p>
+            <div class="dato-destacado">
+                <strong>Aporte clave:</strong> Pasar de contar objetos sueltos a representar cantidades y medidas.
+            </div>
+        </article>
+
+        <article class="card" style="--accent: #a855f7;">
+            <img class="historia-img" alt="Geometría griega y cónicas" src="data:image/svg+xml;utf8,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 400 180'%3E%3Crect width='400' height='180' fill='%230b1326'/%3E%3Cpolygon points='200,30 110,150 290,150' fill='none' stroke='%23a855f7' stroke-width='3'/%3E%3Cellipse cx='200' cy='105' rx='58' ry='22' fill='none' stroke='%2338bdf8' stroke-width='2.5'/%3E%3C/svg%3E">
+            <div class="card-header">
+                <h3>2. Demostración y Geometría</h3>
+                <span class="eccentricity">Grecia Clásica</span>
+            </div>
+            <p class="card-desc">
+                En la Grecia antigua se buscó demostrar por qué una regla es cierta a partir de
+                definiciones y postulados básicos. Se profundizó en relaciones geométricas,
+                proporciones, números irracionales, áreas curvas y el estudio sistemático de las
+                secciones cónicas (circunferencia, elipse, parábola e hipérbola).
+            </p>
+            <div class="dato-destacado">
+                <strong>Aporte clave:</strong> El método deductivo y la demostración formal.
+            </div>
+        </article>
+
+        <article class="card" style="--accent: #10b981;">
+            <img class="historia-img" alt="El cero y el álgebra" src="data:image/svg+xml;utf8,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 400 180'%3E%3Crect width='400' height='180' fill='%230b1326'/%3E%3Ccircle cx='135' cy='90' r='38' fill='none' stroke='%2310b981' stroke-width='4'/%3E%3Ctext x='220' y='105' fill='%2338bdf8' font-size='42' font-family='monospace'%3Ex + b = c%3C/text%3E%3C/svg%3E">
+            <div class="card-header">
+                <h3>3. El Cero, Posicionalidad y Álgebra</h3>
+                <span class="eccentricity">India y Mundo Islámico</span>
+            </div>
+            <p class="card-desc">
+                El sistema posicional decimal y el tratamiento del cero como número y valor posicional
+                hicieron mucho más ágiles los cálculos escritos. Paralelamente, se sistematizaron
+                métodos generales para plantear y resolver ecuaciones lineales y cuadráticas,
+                impulsando también el desarrollo de la trigonometría y la astronomía.
+            </p>
+            <div class="dato-destacado">
+                <strong>Aporte clave:</strong> Escritura posicional compacta y resolución general de ecuaciones.
+            </div>
+        </article>
+
+        <article class="card" style="--accent: #f43f5e;">
+            <img class="historia-img" alt="Coordenadas, cálculo y álgebra moderna" src="data:image/svg+xml;utf8,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 400 180'%3E%3Crect width='400' height='180' fill='%230b1326'/%3E%3Cline x1='60' y1='140' x2='340' y2='140' stroke='%2364748b' stroke-width='2'/%3E%3Cline x1='100' y1='30' x2='100' y2='160' stroke='%2364748b' stroke-width='2'/%3E%3Cpath d='M100,140 Q190,135 290,40' fill='none' stroke='%23f43f5e' stroke-width='3.5'/%3E%3C/svg%3E">
+            <div class="card-header">
+                <h3>4. Geometría Analítica, Cálculo y Era Moderna</h3>
+                <span class="eccentricity">Siglos XVII – Hoy</span>
+            </div>
+            <p class="card-desc">
+                Unir álgebra y geometría mediante coordenadas permitió estudiar curvas con ecuaciones.
+                Después nacieron el cálculo diferencial e integral para analizar cambios instantáneos y
+                acumulaciones, y más adelante la probabilidad, la estadística, el álgebra lineal,
+                las estructuras abstractas y la matemática computacional.
+            </p>
+            <div class="dato-destacado">
+                <strong>Aporte clave:</strong> Estudiar el cambio continuo, la incertidumbre y los sistemas complejos.
+            </div>
+        </article>
+    </div>
+</section>
+
+<section id="ramas" class="section-container" style="padding-top: 1rem;">
+    <h2 class="section-title">¿Cómo se organizaron las Ramas?</h2>
+    <p class="section-subtitle">
+        A medida que crecieron los problemas, las matemáticas se dividieron en áreas especializadas que se conectan entre sí.
+    </p>
+
+    <div class="cards-grid">
+        <article class="card" style="--accent: #38bdf8;">
+            <img class="historia-img" alt="Aritmética y números" src="data:image/svg+xml;utf8,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 400 180'%3E%3Crect width='400' height='180' fill='%230b1326'/%3E%3Ctext x='65' y='108' fill='%2338bdf8' font-size='44' font-family='monospace'%3E1 2 3 + %C3%B7%3C/text%3E%3C/svg%3E">
+            <div class="card-header">
+                <h3>Aritmética, Fracciones y Medida</h3>
+                <span class="eccentricity">Base</span>
+            </div>
+            <p class="card-desc">
+                Nació con el conteo, las operaciones básicas, las fracciones, los decimales, los porcentajes
+                y las unidades de medida. Es el primer lenguaje cuantitativo para repartir, comparar y medir.
+            </p>
+        </article>
+
+        <article class="card" style="--accent: #a855f7;">
+            <img class="historia-img" alt="Geometría y analítica" src="data:image/svg+xml;utf8,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 400 180'%3E%3Crect width='400' height='180' fill='%230b1326'/%3E%3Crect x='95' y='45' width='90' height='90' fill='none' stroke='%23a855f7' stroke-width='3'/%3E%3Ccircle cx='265' cy='90' r='45' fill='none' stroke='%2338bdf8' stroke-width='3'/%3E%3C/svg%3E">
+            <div class="card-header">
+                <h3>Geometría, Trigonometría y Cónicas</h3>
+                <span class="eccentricity">Espacio</span>
+            </div>
+            <p class="card-desc">
+                Surgió para medir terrenos, construir y navegar. Estudia ángulos, triángulos, áreas,
+                volúmenes, transformaciones, coordenadas cartesianas y secciones cónicas.
+            </p>
+        </article>
+
+        <article class="card" style="--accent: #10b981;">
+            <img class="historia-img" alt="Álgebra y funciones" src="data:image/svg+xml;utf8,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 400 180'%3E%3Crect width='400' height='180' fill='%230b1326'/%3E%3Ctext x='65' y='105' fill='%2310b981' font-size='38' font-family='monospace'%3Ef(x) = ax + b%3C/text%3E%3C/svg%3E">
+            <div class="card-header">
+                <h3>Álgebra, Ecuaciones y Funciones</h3>
+                <span class="eccentricity">Generalización</span>
+            </div>
+            <p class="card-desc">
+                Permitió trabajar con incógnitas y fórmulas generales en lugar de números sueltos,
+                modelando cómo depende una magnitud de otra mediante expresiones y gráficas.
+            </p>
+        </article>
+
+        <article class="card" style="--accent: #f43f5e;">
+            <img class="historia-img" alt="Cálculo, estadística y álgebra lineal" src="data:image/svg+xml;utf8,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 400 180'%3E%3Crect width='400' height='180' fill='%230b1326'/%3E%3Cpath d='M65,130 L150,70 L235,115 L335,45' fill='none' stroke='%23f43f5e' stroke-width='3'/%3E%3C/svg%3E">
+            <div class="card-header">
+                <h3>Cálculo, Estadística y Álgebra Lineal</h3>
+                <span class="eccentricity">Avanzado</span>
+            </div>
+            <p class="card-desc">
+                Se desarrollaron para analizar tasas de cambio, áreas bajo curvas, probabilidades, datos
+                masivos, vectores y matrices, hoy esenciales en ciencia, ingeniería e inteligencia artificial.
+            </p>
+        </article>
+    </div>
+
+    <div style="text-align: center; margin-top: 2.5rem;">
+        <a href="{% url 'catalogo_temas' %}" class="btn-primary">Ir al Apartado de Temas</a>
+    </div>
+</section>
+
+<section id="conicas" class="section-container" style="padding-top: 1rem;">
+    <h2 class="section-title">Las 4 Secciones Cónicas</h2>
+    <p class="section-subtitle">
+        Curvas que nacen al cortar un cono circular recto doble con un plano: circunferencia, elipse, parábola e hipérbola. Cada una tiene propiedades, ecuaciones y aplicaciones distintas.
+    </p>
+
+    <div class="cards-grid">
+        <article class="card" style="--accent: #38bdf8;">
+            <img class="historia-img" alt="Circunferencia" src="data:image/svg+xml;utf8,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 400 180'%3E%3Crect width='400' height='180' fill='%230b1326'/%3E%3Ccircle cx='200' cy='90' r='56' fill='none' stroke='%2338bdf8' stroke-width='3.5'/%3E%3Cline x1='200' y1='90' x2='256' y2='90' stroke='%237dd3fc' stroke-width='2' stroke-dasharray='4,3'/%3E%3Ccircle cx='200' cy='90' r='4' fill='%23ffffff'/%3E%3C/svg%3E">
+            <div class="card-header">
+                <h3>Circunferencia</h3>
+                <span class="eccentricity">e = 0</span>
+            </div>
+            <p class="card-desc">
+                Todos los puntos del plano equidistan del centro una distancia llamada radio (r). Se obtiene al cortar el cono con un plano perpendicular a su eje.
+            </p>
+            <div class="equation-box"><code>(x - h)² + (y - k)² = r²</code></div>
+            <ul class="card-details">
+                <li><strong>Elementos:</strong> Centro C(h, k), radio r y diámetro d = 2r.</li>
+                <li><strong>Ejemplo:</strong> Si C(0, 0) y r = 5, su ecuación es x² + y² = 25.</li>
+                <li><strong>Uso:</strong> Ruedas, engranes, trayectorias circulares y piezas mecánicas.</li>
+            </ul>
+            <div style="display:flex; flex-wrap:wrap; gap:0.5rem; margin-top:1rem;">
+                <a href="{% url 'simulador' %}" class="btn-secondary">Ver en Simulador</a>
+                <a href="{% url 'detalle_tema' 'circunferencia' %}" class="btn-primary">Abrir Tema</a>
+            </div>
+        </article>
+
+        <article class="card" style="--accent: #a855f7;">
+            <img class="historia-img" alt="Elipse" src="data:image/svg+xml;utf8,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 400 180'%3E%3Crect width='400' height='180' fill='%230b1326'/%3E%3Cellipse cx='200' cy='90' rx='82' ry='46' fill='none' stroke='%23a855f7' stroke-width='3.5'/%3E%3Ccircle cx='148' cy='90' r='4' fill='%2338bdf8'/%3E%3Ccircle cx='252' cy='90' r='4' fill='%2338bdf8'/%3E%3C/svg%3E">
+            <div class="card-header">
+                <h3>Elipse</h3>
+                <span class="eccentricity">0 &lt; e &lt; 1</span>
+            </div>
+            <p class="card-desc">
+                Conjunto de puntos cuya suma de distancias a dos focos es constante (2a). Aparece al inclinar el plano atravesando por completo una hoja del cono.
+            </p>
+            <div class="equation-box"><code>x²/a² + y²/b² = 1</code></div>
+            <ul class="card-details">
+                <li><strong>Relación focal:</strong> c² = a² - b² (con a &gt; b) y excentricidad e = c/a.</li>
+                <li><strong>Ejemplo:</strong> Si a = 5 y b = 3, entonces c = 4 y e = 0.8.</li>
+                <li><strong>Uso:</strong> Órbitas planetarias, reflectores acústicos y arcos.</li>
+            </ul>
+            <div style="display:flex; flex-wrap:wrap; gap:0.5rem; margin-top:1rem;">
+                <a href="{% url 'simulador' %}" class="btn-secondary">Ver en Simulador</a>
+                <a href="{% url 'detalle_tema' 'elipse' %}" class="btn-primary">Abrir Tema</a>
+            </div>
+        </article>
+
+        <article class="card" style="--accent: #10b981;">
+            <img class="historia-img" alt="Parábola" src="data:image/svg+xml;utf8,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 400 180'%3E%3Crect width='400' height='180' fill='%230b1326'/%3E%3Cpath d='M110,145 Q200,10 290,145' fill='none' stroke='%2310b981' stroke-width='3.5'/%3E%3Ccircle cx='200' cy='82' r='4' fill='%2338bdf8'/%3E%3Cline x1='110' y1='148' x2='290' y2='148' stroke='%2394a3b8' stroke-width='2' stroke-dasharray='5,4'/%3E%3C/svg%3E">
+            <div class="card-header">
+                <h3>Parábola</h3>
+                <span class="eccentricity">e = 1</span>
+            </div>
+            <p class="card-desc">
+                Lugar geométrico de puntos que equidistan de un foco y una directriz. Se forma cuando el plano de corte es paralelo a una generatriz del cono.
+            </p>
+            <div class="equation-box"><code>x² = 4py</code></div>
+            <ul class="card-details">
+                <li><strong>Elementos:</strong> Vértice, parámetro focal p, foco, directriz y lado recto LR = |4p|.</li>
+                <li><strong>Ejemplo:</strong> Si p = 2, su ecuación es x² = 8y y su lado recto mide 8.</li>
+                <li><strong>Uso:</strong> Antenas parabólicas, faros, telescopios y tiro parabólico.</li>
+            </ul>
+            <div style="display:flex; flex-wrap:wrap; gap:0.5rem; margin-top:1rem;">
+                <a href="{% url 'simulador' %}" class="btn-secondary">Ver en Simulador</a>
+                <a href="{% url 'detalle_tema' 'parabola' %}" class="btn-primary">Abrir Tema</a>
+            </div>
+        </article>
+
+        <article class="card" style="--accent: #f43f5e;">
+            <img class="historia-img" alt="Hipérbola" src="data:image/svg+xml;utf8,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 400 180'%3E%3Crect width='400' height='180' fill='%230b1326'/%3E%3Cline x1='90' y1='155' x2='310' y2='25' stroke='%2364748b' stroke-width='1.5' stroke-dasharray='5,5'/%3E%3Cline x1='90' y1='25' x2='310' y2='155' stroke='%2364748b' stroke-width='1.5' stroke-dasharray='5,5'/%3E%3Cpath d='M145,25 Q110,90 145,155' fill='none' stroke='%23f43f5e' stroke-width='3.5'/%3E%3Cpath d='M255,25 Q290,90 255,155' fill='none' stroke='%23f43f5e' stroke-width='3.5'/%3E%3C/svg%3E">
+            <div class="card-header">
+                <h3>Hipérbola</h3>
+                <span class="eccentricity">e &gt; 1</span>
+            </div>
+            <p class="card-desc">
+                Conjunto de puntos cuya diferencia de distancias a dos focos es constante (2a). Tiene dos ramas abiertas y asíntotas que guían su apertura.
+            </p>
+            <div class="equation-box"><code>x²/a² - y²/b² = 1</code></div>
+            <ul class="card-details">
+                <li><strong>Relación focal:</strong> c² = a² + b², excentricidad e = c/a &gt; 1 y asíntotas.</li>
+                <li><strong>Ejemplo:</strong> Con a = 3 y b = 4, c = 5, e = 5/3 y asíntotas y = ±(4/3)x.</li>
+                <li><strong>Uso:</strong> Sistemas de navegación, óptica y estructuras hiperbólicas.</li>
+            </ul>
+            <div style="display:flex; flex-wrap:wrap; gap:0.5rem; margin-top:1rem;">
+                <a href="{% url 'simulador' %}" class="btn-secondary">Ver en Simulador</a>
+                <a href="{% url 'detalle_tema' 'hiperbola' %}" class="btn-primary">Abrir Tema</a>
+            </div>
+        </article>
+    </div>
+</section>
+
+<section id="multimedia" class="section-container" style="padding-top: 1rem;">
+    <h2 class="section-title">Centro Multimedia y Recursos</h2>
+    <p class="section-subtitle">
+        Espacios organizados para esquemas, graficador interactivo, temario completo y material audiovisual.
+    </p>
+
+    <div class="cards-grid">
+        <article class="card" style="--accent: #38bdf8;">
+            <div class="card-header">
+                <h3>Graficador Interactivo</h3>
+                <span class="eccentricity">Canvas en Vivo</span>
+            </div>
+            <p class="card-desc">
+                Ajusta parámetros y revisa ecuaciones, focos, vértices, excentricidad y pasos de resolución en tiempo real.
+            </p>
+            <a href="{% url 'simulador' %}" class="btn-primary">Abrir Simulador</a>
+        </article>
+
+        <article class="card" style="--accent: #a855f7;">
+            <div class="card-header">
+                <h3>Catálogo de Temas</h3>
+                <span class="eccentricity">Estudio Guiado</span>
+            </div>
+            <p class="card-desc">
+                Busca cualquier tema o ábrelo directo para ver su fórmula, pasos, ejemplo resuelto, imagen y video.
+            </p>
+            <a href="{% url 'catalogo_temas' %}" class="btn-primary">Ir a Temas</a>
+        </article>
+
+        <article class="card" style="--accent: #10b981;">
+            <div class="card-header">
+                <h3>Imágenes y Videos</h3>
+                <span class="eccentricity">Recursos</span>
+            </div>
+            <p class="card-desc">
+                Cada tema cuenta con espacios dedicados para esquemas en <code>conicas/static/conicas/img/</code> y videos en <code>conicas/static/conicas/video/</code>.
+            </p>
+            <a href="{% url 'catalogo_temas' %}" class="btn-secondary">Explorar Fichas</a>
+        </article>
+    </div>
+</section>
+
+</div>
+{% endblock %}

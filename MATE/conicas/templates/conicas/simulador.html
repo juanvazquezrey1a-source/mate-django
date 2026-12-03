@@ -1,0 +1,493 @@
+{% extends 'conicas/base.html' %}
+{% load static %}
+
+{% block title %}Simulador y Graficador de Cónicas{% endblock %}
+
+{% block content %}
+<style>
+    .sim-wrap {
+        max-width: 1240px;
+        margin: 0 auto;
+        padding: 2.5rem 5% 4.5rem;
+    }
+
+    .sim-hero-card {
+        background: linear-gradient(135deg, rgba(15, 23, 42, 0.9), rgba(30, 41, 59, 0.75));
+        border: 1px solid rgba(148, 163, 184, 0.18);
+        border-radius: 22px;
+        padding: 2.2rem;
+        margin-bottom: 2rem;
+        box-shadow: 0 18px 42px rgba(2, 6, 23, 0.45);
+    }
+
+    .sim-grid {
+        display: grid;
+        grid-template-columns: 1.15fr 0.85fr;
+        gap: 1.8rem;
+        align-items: start;
+    }
+
+    .sim-panel {
+        background: rgba(15, 23, 42, 0.88);
+        border: 1px solid rgba(148, 163, 184, 0.16);
+        border-radius: 18px;
+        padding: 1.65rem;
+        margin-bottom: 1.5rem;
+        box-shadow: 0 12px 28px rgba(2, 6, 23, 0.35);
+    }
+
+    .conica-tabs {
+        display: flex;
+        flex-wrap: wrap;
+        gap: 0.6rem;
+        margin-bottom: 1.2rem;
+    }
+
+    .conica-tab {
+        padding: 0.55rem 1.05rem;
+        border-radius: 999px;
+        border: 1px solid rgba(148, 163, 184, 0.25);
+        background: #0f172a;
+        color: #e2e8f0;
+        font-weight: 600;
+        cursor: pointer;
+        transition: 0.2s;
+    }
+
+    .conica-tab.activa,
+    .conica-tab:hover {
+        background: #38bdf8;
+        color: #061326;
+        border-color: #38bdf8;
+    }
+
+    #planoConicas {
+        width: 100%;
+        height: 410px;
+        background: #070d1d;
+        border: 1px solid rgba(125, 211, 252, 0.22);
+        border-radius: 14px;
+        display: block;
+    }
+
+    .controles-slider {
+        display: grid;
+        grid-template-columns: repeat(auto-fit, minmax(190px, 1fr));
+        gap: 1rem;
+        margin-top: 1.15rem;
+    }
+
+    .control-item label {
+        display: block;
+        font-size: 0.88rem;
+        color: #bae6fd;
+        margin-bottom: 0.35rem;
+        font-weight: 600;
+    }
+
+    .control-item input[type="range"] {
+        width: 100%;
+        accent-color: #38bdf8;
+    }
+
+    .dato-formula {
+        background: rgba(7, 13, 29, 0.9);
+        border-left: 4px solid #38bdf8;
+        padding: 1rem 1.15rem;
+        border-radius: 10px;
+        margin: 0.9rem 0 1.2rem;
+        color: #f8fafc;
+        font-family: monospace;
+        font-size: 0.95rem;
+        line-height: 1.55;
+    }
+
+    .info-lista {
+        padding-left: 1.2rem;
+        display: flex;
+        flex-direction: column;
+        gap: 0.55rem;
+        color: #e2e8f0;
+        font-size: 0.94rem;
+    }
+
+    .subtitulo-sec {
+        font-size: 1.05rem;
+        margin: 1.15rem 0 0.55rem;
+        color: #7dd3fc;
+    }
+
+    .caja-pasos {
+        background: rgba(10, 17, 36, 0.82);
+        border: 1px solid rgba(125, 211, 252, 0.2);
+        border-radius: 12px;
+        padding: 1rem 1.15rem;
+        color: #cbd5e1;
+        font-size: 0.93rem;
+        line-height: 1.65;
+    }
+
+    .caja-errores {
+        background: rgba(41, 18, 38, 0.78);
+        border-left: 4px solid #fb7185;
+        border-radius: 10px;
+        padding: 0.95rem 1.1rem;
+        color: #ffe4e6;
+        font-size: 0.92rem;
+        line-height: 1.6;
+        margin-top: 0.8rem;
+    }
+
+    @media (max-width: 920px) {
+        .sim-grid {
+            grid-template-columns: 1fr;
+        }
+    }
+</style>
+
+<section class="sim-wrap">
+    <div class="sim-hero-card">
+        <span class="badge">Geometría Analítica</span>
+        <h1 style="font-size: clamp(2rem, 4.2vw, 3rem); margin-bottom: 0.7rem;">
+            Explorando las <span style="color: #38bdf8;">Secciones Cónicas</span>
+        </h1>
+        <p style="color: #cbd5e1; max-width: 820px; margin-bottom: 1.4rem; line-height: 1.68;">
+            Descubre cómo la intersección de un plano con un cono circular recto da origen a
+            la circunferencia, la elipse, la parábola y la hipérbola. Selecciona cada curva,
+            mueve los parámetros y revisa sus ecuaciones, elementos, pasos de resolución,
+            errores comunes y aplicaciones reales.
+        </p>
+        <div class="hero-buttons">
+            <button type="button" id="btnExplorarCurvas" class="btn-primary" style="border:none; cursor:pointer;">Explorar Curvas</button>
+            <button type="button" id="btnAbrirGraficador" class="btn-secondary" style="cursor:pointer;">Abrir Graficador</button>
+            <a href="{% url 'catalogo_temas' %}" class="btn-secondary">Ver Todos los Temas</a>
+        </div>
+    </div>
+
+    <div id="seccionGraficador" class="sim-grid">
+        <div>
+            <div class="sim-panel">
+                <div class="conica-tabs">
+                    <button type="button" class="conica-tab activa" data-conica="circunferencia">Circunferencia</button>
+                    <button type="button" class="conica-tab" data-conica="elipse">Elipse</button>
+                    <button type="button" class="conica-tab" data-conica="parabola">Parábola</button>
+                    <button type="button" class="conica-tab" data-conica="hiperbola">Hipérbola</button>
+                </div>
+
+                <canvas id="planoConicas" width="700" height="410"></canvas>
+
+                <div class="controles-slider">
+                    <div class="control-item">
+                        <label for="paramA">Parámetro A (radio / semieje a / p): <span id="valA">3.0</span></label>
+                        <input type="range" id="paramA" min="1.0" max="5.5" step="0.5" value="3.0">
+                    </div>
+                    <div class="control-item">
+                        <label for="paramB">Parámetro B (semieje b): <span id="valB">2.0</span></label>
+                        <input type="range" id="paramB" min="1.0" max="5.0" step="0.5" value="2.0">
+                    </div>
+                </div>
+            </div>
+
+            <div class="sim-panel">
+                <h3 class="subtitulo-sec" style="margin-top: 0;">Cómo se Forma en el Cono y Cómo Resolver Ejercicios</h3>
+                <p id="corteCono" style="color: #e2e8f0; margin-bottom: 0.9rem; line-height: 1.65;"></p>
+                <div class="caja-pasos" id="pasosConica"></div>
+                <div class="caja-errores" id="erroresConica"></div>
+            </div>
+        </div>
+
+        <div>
+            <div class="sim-panel">
+                <span class="badge" id="badgeConica">Sección Cónica</span>
+                <h2 id="tituloConica" style="margin-bottom: 0.6rem;">Circunferencia</h2>
+                <p id="descConica" style="color: #cbd5e1; line-height: 1.65;"></p>
+
+                <div class="dato-formula" id="formulaConica">x² + y² = 9.00 (r = 3.0)</div>
+
+                <h3 class="subtitulo-sec">Elementos y Datos en Tiempo Real</h3>
+                <ul class="info-lista" id="listaDatosConica"></ul>
+
+                <h3 class="subtitulo-sec">Elementos Geométricos Clave</h3>
+                <ul class="info-lista" id="listaElementosConica"></ul>
+            </div>
+
+            <div class="sim-panel">
+                <h3 class="subtitulo-sec" style="margin-top: 0;">Aplicaciones Reales</h3>
+                <p id="aplicaConica" style="color: #cbd5e1; line-height: 1.65;"></p>
+            </div>
+        </div>
+    </div>
+</section>
+
+<script>
+(function() {
+    const canvas = document.getElementById("planoConicas");
+    const ctx = canvas.getContext("2d");
+    const tabs = document.querySelectorAll(".conica-tab");
+    const inputA = document.getElementById("paramA");
+    const inputB = document.getElementById("paramB");
+    const valA = document.getElementById("valA");
+    const valB = document.getElementById("valB");
+
+    const tituloEl = document.getElementById("tituloConica");
+    const descEl = document.getElementById("descConica");
+    const formulaEl = document.getElementById("formulaConica");
+    const listaEl = document.getElementById("listaDatosConica");
+    const elementosEl = document.getElementById("listaElementosConica");
+    const corteEl = document.getElementById("corteCono");
+    const pasosEl = document.getElementById("pasosConica");
+    const erroresEl = document.getElementById("erroresConica");
+    const aplicaEl = document.getElementById("aplicaConica");
+
+    const infoConicas = {
+        circunferencia: {
+            titulo: "Circunferencia",
+            color: "#38bdf8",
+            desc: "Lugar geométrico de todos los puntos del plano que equidistan de un punto fijo llamado centro. Esa distancia constante es el radio (r).",
+            corte: "Corte en el cono: Se obtiene al cortar el cono con un plano perpendicular a su eje (horizontal si el eje es vertical).",
+            elementos: [
+                "Centro C(h, k): punto interior desde donde se miden todas las distancias iguales.",
+                "Radio r: distancia constante desde el centro a cualquier punto de la curva; el diámetro es 2r.",
+                "Cuerda, secante y tangente: segmentos o rectas que cortan o tocan la circunferencia en uno o dos puntos."
+            ],
+            pasos: "1. Identifica el centro C(h, k) y el radio r a partir del enunciado o la gráfica.<br>2. Sustituye en la forma ordinaria (x - h)² + (y - k)² = r².<br>3. Si piden la ecuación general, desarrolla los binomios e iguala a cero: x² + y² + Dx + Ey + F = 0.",
+            errores: "Error frecuente: confundir el radio r con r² (por ejemplo, si dice x² + y² = 16, el radio es 4, no 16) o cambiar el signo de h y k al leer el centro.",
+            aplica: "Ruedas, engranes, trayectorias circulares uniformes, rotondas, relojes, cojinetes y diseño mecánico."
+        },
+        elipse: {
+            titulo: "Elipse",
+            color: "#a855f7",
+            desc: "Conjunto de puntos del plano cuya suma de distancias a dos puntos fijos llamados focos es constante e igual a 2a.",
+            corte: "Corte en el cono: Surge al inclinar el plano de corte de forma que atraviese por completo una de las hojas del cono sin ser paralelo a su generatriz.",
+            elementos: [
+                "Semieje mayor (a) y semieje menor (b): definen el largo y el ancho de la elipse.",
+                "Focos (F1, F2) y distancia focal (c): cumplen la relación c² = a² - b² (con a > b).",
+                "Excentricidad (e = c / a): siempre cumple 0 < e < 1; mientras más cercana a 0, más redonda; mientras más cercana a 1, más alargada."
+            ],
+            pasos: "1. Ubica el centro y determina qué eje es el mayor (donde está a²).<br>2. Calcula c usando c² = a² - b² para localizar focos y excentricidad e = c/a.<br>3. Escribe la ecuación canónica dividiendo entre a² y b² igualada a 1.",
+            errores: "Error frecuente: sumar a² + b² en vez de restar a² - b² para hallar c² en la elipse, o olvidar que el denominador mayor indica el eje principal.",
+            aplica: "Órbitas de planetas y satélites, reflectores elípticos (acústicos y ópticos), puentes y arcos arquitectónicos."
+        },
+        parabola: {
+            titulo: "Parábola",
+            color: "#10b981",
+            desc: "Lugar geométrico de los puntos que equidistan de un punto fijo llamado foco y de una recta fija llamada directriz.",
+            corte: "Corte en el cono: Se forma cuando el plano de corte es paralelo a una generatriz del cono, generando una curva abierta de una sola rama.",
+            elementos: [
+                "Vértice V(h, k): punto de giro de la curva, a mitad de camino entre foco y directriz.",
+                "Parámetro focal (p): distancia del vértice al foco y del vértice a la directriz.",
+                "Lado recto (LR = |4p|): ancho de la parábola a la altura del foco; determina qué tan abierta es."
+            ],
+            pasos: "1. Identifica el vértice y hacia dónde abre la parábola (arriba, abajo, derecha o izquierda).<br>2. Determina p y calcula el lado recto LR = |4p|.<br>3. Sustituye en x² = 4py (vertical) o y² = 4px (horizontal) si está centrada en el origen.",
+            errores: "Error frecuente: confundir 4p con p (si la ecuación es x² = 12y, entonces 4p = 12, por lo que p = 3) o equivocarse en el signo de p al abrir hacia abajo o izquierda.",
+            aplica: "Trayectorias de proyectiles (tiro parabólico), antenas parabólicas, faros de autos, linternas y telescopios."
+        },
+        hiperbola: {
+            titulo: "Hipérbola",
+            color: "#f43f5e",
+            desc: "Conjunto de puntos del plano cuya diferencia de distancias a dos focos es constante e igual a 2a. Tiene dos ramas abiertas simétricas.",
+            corte: "Corte en el cono: Ocurre cuando el plano corta ambas hojas del cono con una inclinación mayor que la de la generatriz.",
+            elementos: [
+                "Vértices y eje transverso (2a): separa las dos ramas de la hipérbola.",
+                "Focos y distancia focal (c): cumplen c² = a² + b²; la excentricidad e = c/a siempre es mayor que 1.",
+                "Asíntotas: rectas que pasan por el centro y guían la apertura de las ramas sin tocarlas (pendientes ±b/a o ±a/b)."
+            ],
+            pasos: "1. Revisa qué término es positivo (x² o y²) para saber qué eje contiene los vértices y focos.<br>2. Calcula c mediante c² = a² + b² y obtén la excentricidad e = c/a > 1.<br>3. Traza el rectángulo auxiliar con a y b y dibuja las asíntotas antes de trazar las dos ramas.",
+            errores: "Error frecuente: restar a² - b² en vez de sumar a² + b² para hallar c², o invertir la pendiente de las asíntotas.",
+            aplica: "Sistemas de geolocalización y navegación por diferencia de tiempos, trayectorias hiperbólicas, óptica y torres de enfriamiento."
+        }
+    };
+
+    let conicaActual = "circunferencia";
+    const ordenConicas = ["circunferencia", "elipse", "parabola", "hiperbola"];
+
+    function dibujarPlano(escala) {
+        const w = canvas.width;
+        const h = canvas.height;
+        const cx = w / 2;
+        const cy = h / 2;
+
+        ctx.clearRect(0, 0, w, h);
+        ctx.fillStyle = "#070d1d";
+        ctx.fillRect(0, 0, w, h);
+
+        ctx.strokeStyle = "rgba(148, 163, 184, 0.12)";
+        ctx.lineWidth = 1;
+        for (let x = cx % escala; x < w; x += escala) {
+            ctx.beginPath();
+            ctx.moveTo(x, 0);
+            ctx.lineTo(x, h);
+            ctx.stroke();
+        }
+        for (let y = cy % escala; y < h; y += escala) {
+            ctx.beginPath();
+            ctx.moveTo(0, y);
+            ctx.lineTo(w, y);
+            ctx.stroke();
+        }
+
+        ctx.strokeStyle = "rgba(226, 232, 240, 0.45)";
+        ctx.lineWidth = 1.5;
+        ctx.beginPath();
+        ctx.moveTo(0, cy);
+        ctx.lineTo(w, cy);
+        ctx.moveTo(cx, 0);
+        ctx.lineTo(cx, h);
+        ctx.stroke();
+    }
+
+    function actualizar() {
+        const a = parseFloat(inputA.value);
+        const b = parseFloat(inputB.value);
+        valA.textContent = a.toFixed(1);
+        valB.textContent = b.toFixed(1);
+
+        const data = infoConicas[conicaActual];
+        const escala = 38;
+        const cx = canvas.width / 2;
+        const cy = canvas.height / 2;
+
+        dibujarPlano(escala);
+
+        tituloEl.textContent = data.titulo;
+        descEl.textContent = data.desc;
+        corteEl.textContent = data.corte;
+        pasosEl.innerHTML = data.pasos;
+        erroresEl.textContent = data.errores;
+        aplicaEl.textContent = data.aplica;
+        elementosEl.innerHTML = data.elementos.map(item => `<li>${item}</li>`).join("");
+
+        ctx.strokeStyle = data.color;
+        ctx.lineWidth = 3;
+
+        let items = [];
+
+        if (conicaActual === "circunferencia") {
+            formulaEl.innerHTML = `Ordinaria: x² + y² = ${(a * a).toFixed(2)}   (r = ${a.toFixed(1)})<br>General: x² + y² - ${(a * a).toFixed(2)} = 0`;
+            ctx.beginPath();
+            ctx.arc(cx, cy, a * escala, 0, Math.PI * 2);
+            ctx.stroke();
+            items = [
+                `Centro C: (0, 0)`,
+                `Radio r: ${a.toFixed(1)} | Diámetro: ${(2 * a).toFixed(1)}`,
+                `Excentricidad e: 0`,
+                `Perímetro: ${(2 * Math.PI * a).toFixed(2)} | Área: ${(Math.PI * a * a).toFixed(2)}`
+            ];
+        } else if (conicaActual === "elipse") {
+            const mayor = Math.max(a, b);
+            const menor = Math.min(a, b);
+            const c = Math.sqrt(Math.max(0, mayor * mayor - menor * menor));
+            const exc = mayor > 0 ? (c / mayor) : 0;
+            const lr = mayor > 0 ? ((2 * menor * menor) / mayor) : 0;
+            formulaEl.innerHTML = `Canónica: x² / ${(a * a).toFixed(2)} + y² / ${(b * b).toFixed(2)} = 1`;
+            ctx.beginPath();
+            ctx.ellipse(cx, cy, a * escala, b * escala, 0, 0, Math.PI * 2);
+            ctx.stroke();
+            items = [
+                `Centro C: (0, 0) | Semiejes: a = ${a.toFixed(1)}, b = ${b.toFixed(1)}`,
+                `Distancia focal c: ${c.toFixed(2)} (c² = a² - b²)`,
+                `Excentricidad e: ${exc.toFixed(2)} (0 < e < 1)`,
+                `Lado recto LR: ${lr.toFixed(2)} | Área: ${(Math.PI * a * b).toFixed(2)}`
+            ];
+        } else if (conicaActual === "parabola") {
+            const p = Math.max(0.5, a * 0.5);
+            formulaEl.innerHTML = `Canónica: x² = ${(4 * p).toFixed(2)}y   (p = ${p.toFixed(2)})<br>Directriz: y = ${(-p).toFixed(2)}`;
+            ctx.beginPath();
+            let primero = true;
+            for (let px = -8; px <= 8; px += 0.1) {
+                const py = (px * px) / (4 * p);
+                const sx = cx + px * escala;
+                const sy = cy - py * escala;
+                if (primero) {
+                    ctx.moveTo(sx, sy);
+                    primero = false;
+                } else {
+                    ctx.lineTo(sx, sy);
+                }
+            }
+            ctx.stroke();
+            items = [
+                `Vértice V: (0, 0) | Parámetro focal p: ${p.toFixed(2)}`,
+                `Foco F: (0, ${p.toFixed(2)}) | Directriz: y = ${(-p).toFixed(2)}`,
+                `Lado recto LR = |4p|: ${(4 * p).toFixed(2)}`,
+                `Excentricidad e: 1`
+            ];
+        } else if (conicaActual === "hiperbola") {
+            const c = Math.sqrt(a * a + b * b);
+            const exc = a > 0 ? (c / a) : 0;
+            const lr = a > 0 ? ((2 * b * b) / a) : 0;
+            formulaEl.innerHTML = `Canónica: x² / ${(a * a).toFixed(2)} - y² / ${(b * b).toFixed(2)} = 1<br>Asíntotas: y = ±${(b / a).toFixed(2)}x`;
+
+            ctx.save();
+            ctx.setLineDash([6, 6]);
+            ctx.strokeStyle = "rgba(248, 250, 252, 0.35)";
+            ctx.lineWidth = 1.5;
+            const pendiente = b / a;
+            ctx.beginPath();
+            ctx.moveTo(cx - 8 * escala, cy + 8 * pendiente * escala);
+            ctx.lineTo(cx + 8 * escala, cy - 8 * pendiente * escala);
+            ctx.moveTo(cx - 8 * escala, cy - 8 * pendiente * escala);
+            ctx.lineTo(cx + 8 * escala, cy + 8 * pendiente * escala);
+            ctx.stroke();
+            ctx.restore();
+
+            ctx.strokeStyle = data.color;
+            ctx.lineWidth = 3;
+            for (const signo of [-1, 1]) {
+                ctx.beginPath();
+                let inicio = true;
+                for (let t = -2.2; t <= 2.2; t += 0.05) {
+                    const xVal = signo * a * Math.cosh(t);
+                    const yVal = b * Math.sinh(t);
+                    const sx = cx + xVal * escala;
+                    const sy = cy - yVal * escala;
+                    if (inicio) {
+                        ctx.moveTo(sx, sy);
+                        inicio = false;
+                    } else {
+                        ctx.lineTo(sx, sy);
+                    }
+                }
+                ctx.stroke();
+            }
+            items = [
+                `Centro C: (0, 0) | Vértices: (±${a.toFixed(1)}, 0)`,
+                `Distancia focal c: ${c.toFixed(2)} (c² = a² + b²)`,
+                `Excentricidad e: ${exc.toFixed(2)} (e > 1)`,
+                `Lado recto LR: ${lr.toFixed(2)} | Asíntotas: ±${(b / a).toFixed(2)}`
+            ];
+        }
+
+        listaEl.innerHTML = items.map(txt => `<li>${txt}</li>`).join("");
+    }
+
+    function seleccionarConica(nombre) {
+        conicaActual = nombre;
+        tabs.forEach(btn => {
+            btn.classList.toggle("activa", btn.dataset.conica === nombre);
+        });
+        actualizar();
+    }
+
+    tabs.forEach(btn => {
+        btn.addEventListener("click", () => seleccionarConica(btn.dataset.conica));
+    });
+
+    inputA.addEventListener("input", actualizar);
+    inputB.addEventListener("input", actualizar);
+
+    document.getElementById("btnExplorarCurvas").addEventListener("click", () => {
+        const idx = ordenConicas.indexOf(conicaActual);
+        const siguiente = ordenConicas[(idx + 1) % ordenConicas.length];
+        seleccionarConica(siguiente);
+        document.getElementById("seccionGraficador").scrollIntoView({ behavior: "smooth" });
+    });
+
+    document.getElementById("btnAbrirGraficador").addEventListener("click", () => {
+        document.getElementById("seccionGraficador").scrollIntoView({ behavior: "smooth" });
+    });
+
+    actualizar();
+})();
+</script>
+{% endblock %}

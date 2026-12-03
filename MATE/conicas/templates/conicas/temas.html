@@ -1,0 +1,145 @@
+{% extends 'conicas/base.html' %}
+{% load static %}
+
+{% block title %}Apartado de Temas | Matem?ticas{% endblock %}
+
+{% block content %}
+<style>
+    .temas-grid-limpio {
+        display: grid;
+        grid-template-columns: repeat(auto-fill, minmax(300px, 1fr));
+        gap: 1.5rem;
+        margin-top: 2rem;
+    }
+
+    .tema-card-limpia {
+        background: rgba(11, 18, 40, 0.84) !important;
+        backdrop-filter: blur(12px);
+        border: 1px solid rgba(255, 255, 255, 0.18) !important;
+        border-radius: 18px;
+        padding: 1.55rem;
+        display: flex;
+        flex-direction: column;
+        justify-content: space-between;
+        gap: 1rem;
+        box-shadow: 0 14px 32px rgba(4, 10, 28, 0.34);
+        transition: transform 0.22s ease, border-color 0.22s ease, box-shadow 0.22s ease;
+    }
+
+    .tema-card-limpia:hover {
+        transform: translateY(-4px);
+        border-color: rgba(125, 211, 252, 0.45) !important;
+        box-shadow: 0 20px 40px rgba(4, 10, 28, 0.48);
+    }
+
+    .tema-card-titulo {
+        font-size: 1.25rem;
+        font-weight: 700;
+        color: #ffffff;
+        margin: 0;
+        line-height: 1.3;
+    }
+
+    .tema-card-desc {
+        color: #cbd5e1;
+        font-size: 0.95rem;
+        line-height: 1.62;
+        margin: 0;
+    }
+
+    .tema-card-ejemplo {
+        background: rgba(15, 23, 42, 0.72);
+        border-left: 3px solid #38bdf8;
+        border-radius: 0 10px 10px 0;
+        padding: 0.75rem 0.95rem;
+        color: #e2e8f0;
+        font-size: 0.88rem;
+        line-height: 1.5;
+    }
+
+    .tema-card-ejemplo strong {
+        color: #7dd3fc;
+        display: block;
+        margin-bottom: 0.2rem;
+        font-size: 0.82rem;
+        text-transform: uppercase;
+        letter-spacing: 0.04em;
+    }
+
+    .tema-card-btn {
+        display: block;
+        text-align: center;
+        background: linear-gradient(135deg, #38bdf8, #0284c7);
+        color: #061326;
+        font-weight: 700;
+        text-decoration: none;
+        padding: 0.72rem 1rem;
+        border-radius: 12px;
+        font-size: 0.93rem;
+        transition: filter 0.2s ease, transform 0.2s ease;
+    }
+
+    .tema-card-btn:hover {
+        filter: brightness(1.08);
+        color: #061326;
+    }
+</style>
+
+<section class="section-container">
+    <h1 class="section-title">Apartado de Temas</h1>
+    <p class="section-subtitle">
+        Selecciona una categor?a, busca un tema o abre su apartado individual con informaci?n, pasos, ejemplo, imagen y video.
+    </p>
+
+    <div class="tema-selector">
+        {% for slug, nombre in categorias %}
+            <a href="{% url 'catalogo_temas' %}?cat={{ slug }}{% if buscar %}&q={{ buscar|urlencode }}{% endif %}"
+               class="tema-btn {% if slug == cat_actual %}activo{% endif %}">
+                {{ nombre }}
+            </a>
+        {% endfor %}
+    </div>
+
+    <form method="get" action="{% url 'catalogo_temas' %}" class="buscador-form">
+        <input type="hidden" name="cat" value="{{ cat_actual }}">
+        <input type="text" name="q" value="{{ buscar }}" placeholder="Buscar tema (ej. fracciones, derivada, par?bola)..." class="buscador-input">
+        <button type="submit" class="tema-card-btn" style="border:none; cursor:pointer;">Buscar</button>
+    </form>
+
+    <div class="temas-grid-limpio">
+        {% for tema in temas %}
+        <article class="tema-card-limpia" style="--accent: #38bdf8; display:flex; flex-direction:column; justify-content:space-between;">
+            <div>
+                <div class="card-header">
+                    <h3>{{ tema.titulo }}</h3>
+                </div>
+
+                {% if tema.imagen %}
+                    <div class="card-media-preview">
+                        {% if "http" in tema.imagen %}
+                            <img src="{{ tema.imagen }}" alt="{{ tema.titulo }}">
+                        {% else %}
+                            <img src="{% static tema.imagen %}" alt="{{ tema.titulo }}">
+                        {% endif %}
+                    </div>
+                {% endif %}
+
+                <p class="tema-card-desc">{{ tema.resumen }}</p>
+
+                <div class="tema-card-ejemplo" style="text-align:left; font-size:0.9rem;">
+                    <strong>Ejemplo:</strong> {{ tema.ejemplo }}
+                </div>
+            </div>
+
+            <div style="margin-top: 1rem;">
+                <a href="{% url 'detalle_tema' tema.slug %}" class="tema-card-btn" style="display:block; text-align:center;">
+                    Abrir apartado del tema
+                </a>
+            </div>
+        </article>
+        {% empty %}
+            <p style="grid-column: 1 / -1; text-align:center;">No se encontraron temas con ese filtro.</p>
+        {% endfor %}
+    </div>
+</section>
+{% endblock %}
