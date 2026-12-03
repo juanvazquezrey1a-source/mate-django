@@ -130,5 +130,58 @@
         actualizarEnlaceActivo();
     })();
     </script>
+
+<script>
+/* nav-active-scroll-spy */
+(function () {
+  const links = Array.from(document.querySelectorAll('.navbar a, .nav-links a, #navMenu a'));
+  if (!links.length) return;
+  const path = window.location.pathname.replace(/\/+$/, '') || '/';
+
+  function setActiveLink() {
+    const sections = Array.from(document.querySelectorAll('section[id], div[id]')).filter(el =>
+      links.some(a => (a.getAttribute('href') || '').endsWith('#' + el.id))
+    );
+    let currentId = '';
+    const navHeight = (document.querySelector('.navbar') || { offsetHeight: 80 }).offsetHeight + 40;
+    for (const sec of sections) {
+      const rect = sec.getBoundingClientRect();
+      if (rect.top <= navHeight + 120) {
+        currentId = sec.id;
+      }
+    }
+    if (!currentId && window.location.hash) {
+      currentId = window.location.hash.replace(/^#/, '');
+    }
+
+    let matchedBySection = false;
+    links.forEach(a => {
+      const href = a.getAttribute('href') || '';
+      const hashIdx = href.indexOf('#');
+      const linkPath = (hashIdx >= 0 ? href.slice(0, hashIdx) : href).replace(/\/+$/, '') || '/';
+      const linkHash = hashIdx >= 0 ? href.slice(hashIdx + 1) : '';
+      let active = false;
+      if (currentId && linkHash === currentId) {
+        active = true;
+        matchedBySection = true;
+      } else if (!currentId && !linkHash && linkPath !== '/' && path.endsWith(linkPath)) {
+        active = true;
+      }
+      a.classList.toggle('active', active);
+    });
+
+    if (!matchedBySection && path === '/') {
+      const inicioLink = links.find(a => (a.getAttribute('href') || '').includes('#inicio'));
+      if (inicioLink) inicioLink.classList.add('active');
+    }
+  }
+
+  window.addEventListener('scroll', setActiveLink, { passive: true });
+  window.addEventListener('hashchange', setActiveLink);
+  document.addEventListener('DOMContentLoaded', setActiveLink);
+  setActiveLink();
+})();
+</script>
+
 </body>
 </html>
