@@ -1,0 +1,114 @@
+:root {
+  --bg-top: #0b1936;
+  --bg-card: #0c1733;
+  --bg-body: #09152e;
+  --accent: #2563eb;
+  --accent-hover: #1d4ed8;
+  --text: #f8fafc;
+  --muted: #cbd5e1;
+  --border: rgba(148, 163, 184, 0.22);
+}
+
+* {
+  box-sizing: border-box;
+}
+
+body {
+  margin: 0;
+  font-family: system-ui, -apple-system, "Segoe UI", Roboto, sans-serif;
+  background: linear-gradient(180deg, #0b2254 0%, #09152e 45%, #071024 100%);
+  color: var(--text);
+  min-height: 100vh;
+}
+
+a {
+  color: #93c5fd;
+  text-decoration: none;
+}
+
+header, nav, .navbar, .nav {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px 24px;
+  padding: 14px 28px;
+  background: rgba(11, 25, 54, 0.92);
+  border-bottom: 1px solid var(--border);
+}
+
+nav ul, header ul, .navbar ul, .nav ul {
+  list-style: none;
+  margin: 0;
+  padding: 0;
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 8px 18px;
+}
+
+nav li, header li, .navbar li, .nav li {
+  list-style: none;
+  display: inline-flex;
+  align-items: center;
+}
+
+nav a, header a, .navbar a, .nav a {
+  color: var(--text);
+  font-weight: 500;
+  padding: 6px 12px;
+  border-radius: 999px;
+  transition: background 0.15s ease, color 0.15s ease;
+}
+
+nav a:hover, header a:hover, .navbar a:hover, .nav a:hover {
+  background: rgba(37, 99, 235, 0.28);
+  color: #ffffff;
+}
+
+main, .container, .wrapper {
+  max-width: 1160px;
+  margin: 0 auto;
+  padding: 28px 20px;
+}
+
+.filters, .categories, .pills, .btn-group, .botones {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 10px;
+  align-items: center;
+  margin: 16px 0;
+}
+
+button, .btn, input[type="submit"], a.button {
+  background: var(--accent);
+  color: #ffffff;
+  border: 1px solid rgba(255, 255, 255, 0.12);
+  border-radius: 999px;
+  padding: 8px 16px;
+  font-weight: 600;
+  cursor: pointer;
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+}
+
+button:hover, .btn:hover, input[type="submit"]:hover, a.button:hover {
+  background: var(--accent-hover);
+}
+
+input[type="search"], input[type="text"], select {
+  background: #0f1f42;
+  color: var(--text);
+  border: 1px solid var(--border);
+  border-radius: 999px;
+  padding: 8px 16px;
+  outline: none;
+}
+
+.card, .tarjeta, .tema-card, article {
+  background: var(--bg-card);
+  border: 1px solid var(--border);
+  border-radius: 16px;
+  padding: 18px;
+}
