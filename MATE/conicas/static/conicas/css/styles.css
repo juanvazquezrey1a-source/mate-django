@@ -219,3 +219,143 @@ article.card img, .card img, .nubes-card img {
   border-radius: 10px;
   border: 1px solid rgba(255, 255, 255, 0.35);
 }
+
+
+/* === ESTILOS ESPECIFICOS DE TEMAS.HTML === */
+.tema-selector {
+  display: flex !important;
+  flex-direction: row !important;
+  flex-wrap: wrap !important;
+  align-items: center !important;
+  gap: 10px !important;
+  margin: 18px 0 16px 0 !important;
+}
+
+.tema-selector a,
+.tema-selector button {
+  display: inline-flex !important;
+  align-items: center !important;
+  justify-content: center !important;
+  background: rgba(10, 22, 50, 0.90) !important;
+  color: #ffffff !important;
+  border: 1px solid rgba(186, 230, 253, 0.28) !important;
+  border-radius: 999px !important;
+  padding: 7px 16px !important;
+  font-size: 0.9rem !important;
+  font-weight: 500 !important;
+  text-decoration: none !important;
+  white-space: nowrap !important;
+  cursor: pointer;
+  box-shadow: 0 4px 12px rgba(3, 12, 32, 0.28);
+  transition: all 0.15s ease !important;
+}
+
+.tema-selector a:hover,
+.tema-selector button:hover {
+  background: rgba(14, 165, 233, 0.42) !important;
+  border-color: #7dd3fc !important;
+  transform: translateY(-1px);
+}
+
+.tema-selector a.active,
+.tema-selector a.activa,
+.tema-selector a.selected,
+.tema-selector a[aria-current="page"],
+.tema-selector button.active {
+  background: #0284c7 !important;
+  border-color: #bae6fd !important;
+  color: #ffffff !important;
+  font-weight: 700 !important;
+  box-shadow: 0 0 16px rgba(56, 189, 248, 0.55);
+}
+
+/* Buscador de temas */
+.buscador-form {
+  display: flex !important;
+  flex-direction: row !important;
+  flex-wrap: wrap !important;
+  align-items: center !important;
+  gap: 10px !important;
+  margin: 14px 0 24px 0 !important;
+}
+
+.buscador-input {
+  flex: 1 1 280px !important;
+  max-width: 580px !important;
+  background: rgba(9, 21, 48, 0.92) !important;
+  color: #ffffff !important;
+  border: 1px solid rgba(186, 230, 253, 0.30) !important;
+  border-radius: 999px !important;
+  padding: 10px 18px !important;
+  font-size: 0.95rem !important;
+  outline: none !important;
+}
+
+.buscador-input::placeholder {
+  color: #94a3b8 !important;
+}
+
+/* Cuadricula y tarjetas de temas */
+.temas-grid-limpio {
+  display: grid !important;
+  grid-template-columns: repeat(auto-fill, minmax(295px, 1fr)) !important;
+  gap: 20px !important;
+  margin-top: 14px !important;
+}
+
+.tema-card-limpia {
+  position: relative !important;
+  background: rgba(13, 29, 64, 0.88) !important;
+  border: 1px solid rgba(186, 230, 253, 0.25) !important;
+  border-top: 3px solid var(--accent, #38bdf8) !important;
+  border-radius: 16px !important;
+  padding: 20px 22px !important;
+  box-shadow: 0 12px 26px rgba(3, 12, 32, 0.35);
+  transition: transform 0.15s ease, background 0.15s ease, border-color 0.15s ease !important;
+}
+
+.tema-card-limpia:hover {
+  transform: translateY(-3px);
+  background: rgba(18, 40, 86, 0.95) !important;
+  border-color: var(--accent, #38bdf8) !important;
+}
+
+.card-media-preview {
+  margin: 10px 0 !important;
+  display: flex !important;
+  justify-content: flex-end !important;
+}
+
+.card-media-preview img,
+.tema-card-limpia img {
+  width: 96px !important;
+  height: 62px !important;
+  object-fit: cover !important;
+  border-radius: 8px !important;
+  border: 1.5px solid rgba(255, 255, 255, 0.78) !important;
+  background: #09152e !important;
+}
+
+.tema-card-ejemplo {
+  color: #e2e8f0 !important;
+}
+
+.tema-card-btn {
+  display: inline-flex !important;
+  align-items: center !important;
+  justify-content: center !important;
+  background: #0284c7 !important;
+  color: #ffffff !important;
+  border: 1px solid rgba(186, 230, 253, 0.35) !important;
+  border-radius: 999px !important;
+  padding: 9px 18px !important;
+  font-size: 0.92rem !important;
+  font-weight: 600 !important;
+  text-decoration: none !important;
+  cursor: pointer;
+  transition: background 0.15s ease !important;
+}
+
+.tema-card-btn:hover {
+  background: #0369a1 !important;
+}
