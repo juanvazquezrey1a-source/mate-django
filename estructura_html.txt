@@ -1,0 +1,85 @@
+=== conicas\base.html ===
+  <nav class="navbar">
+  <ul class="nav-links" id="navMenu">
+=== conicas\detalle_tema.html ===
+  <div class="nubes-topbar">
+  <div class="nubes-hero">
+  <div class="nubes-grid">
+  <div class="nubes-card">
+  <ul style="padding-left: 1.2rem; margin-top: 0.5rem;">
+  <div class="nubes-card">
+  <div class="nubes-card">
+  <div class="nubes-card" style="margin-top: 1rem;">
+  <div style="display: flex; flex-wrap: wrap; gap: 0.65rem; margin-top: 0.9rem;">
+=== conicas\index.html ===
+  <div class="inicio-grid-bg">
+  <section id="inicio" class="hero">
+  <div class="hero-content">
+  <div class="hero-buttons">
+  <div class="cards-grid">
+  <article class="card" style="--accent: #38bdf8;">
+  <div class="card-header">
+  <article class="card" style="--accent: #a855f7;">
+  <div class="card-header">
+  <article class="card" style="--accent: #10b981;">
+  <div class="card-header">
+  <section id="historia" class="section-container" style="padding-top: 1rem;">
+  <div class="cards-grid">
+  <article class="card" style="--accent: #38bdf8;">
+  <div class="card-header">
+  <article class="card" style="--accent: #a855f7;">
+  <div class="card-header">
+  <article class="card" style="--accent: #10b981;">
+  <div class="card-header">
+  <article class="card" style="--accent: #f43f5e;">
+  <div class="card-header">
+  <section id="ramas" class="section-container" style="padding-top: 1rem;">
+  <div class="cards-grid">
+  <article class="card" style="--accent: #38bdf8;">
+  <div class="card-header">
+  <article class="card" style="--accent: #a855f7;">
+  <div class="card-header">
+  <article class="card" style="--accent: #10b981;">
+  <div class="card-header">
+  <article class="card" style="--accent: #f43f5e;">
+  <div class="card-header">
+  <div style="text-align: center; margin-top: 2.5rem;">
+  <section id="conicas" class="section-container" style="padding-top: 1rem;">
+  <div class="cards-grid">
+  <article class="card" style="--accent: #38bdf8;">
+  <div class="card-header">
+  <ul class="card-details">
+  <div style="display:flex; flex-wrap:wrap; gap:0.5rem; margin-top:1rem;">
+  <article class="card" style="--accent: #a855f7;">
+  <div class="card-header">
+  <ul class="card-details">
+  <div style="display:flex; flex-wrap:wrap; gap:0.5rem; margin-top:1rem;">
+  <article class="card" style="--accent: #10b981;">
+  <div class="card-header">
+  <ul class="card-details">
+  <div style="display:flex; flex-wrap:wrap; gap:0.5rem; margin-top:1rem;">
+  <article class="card" style="--accent: #f43f5e;">
+  <div class="card-header">
+  <ul class="card-details">
+  <div style="display:flex; flex-wrap:wrap; gap:0.5rem; margin-top:1rem;">
+  <section id="multimedia" class="section-container" style="padding-top: 1rem;">
+  <div class="cards-grid">
+  <article class="card" style="--accent: #38bdf8;">
+  <div class="card-header">
+  <article class="card" style="--accent: #a855f7;">
+  <div class="card-header">
+  <article class="card" style="--accent: #10b981;">
+  <div class="card-header">
+=== conicas\simulador.html ===
+  <div class="sim-hero-card">
+  <div class="hero-buttons">
+  <div id="seccionGraficador" class="sim-grid">
+=== conicas\temas.html ===
+  <div class="tema-selector">
+  <form method="get" action="{% url 'catalogo_temas' %}" class="buscador-form">
+  <div class="temas-grid-limpio">
+  <article class="tema-card-limpia" style="--accent: #38bdf8; display:flex; flex-direction:column; justify-content:space-between;">
+  <div class="card-header">
+  <div class="card-media-preview">
+  <div class="tema-card-ejemplo" style="text-align:left; font-size:0.9rem;">
+  <div style="margin-top: 1rem;">

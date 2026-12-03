@@ -1,50 +1,59 @@
 :root {
-  --bg-card: #0c1733;
-  --accent: #2563eb;
-  --accent-hover: #1d4ed8;
-  --text: #f8fafc;
-  --muted: #cbd5e1;
-  --border: rgba(148, 163, 184, 0.25);
+  --accent: #38bdf8;
+  --surface: rgba(8, 17, 38, 0.90);
+  --surface-alt: rgba(12, 26, 56, 0.94);
+  --border: rgba(255, 255, 255, 0.16);
+  --text: #ffffff;
+  --muted: #dbeafe;
 }
 
 *, *::before, *::after {
   box-sizing: border-box !important;
-  max-width: 100%;
 }
 
 html, body {
   margin: 0 !important;
   padding: 0 !important;
-  width: 100%;
-  overflow-x: hidden;
-  font-family: system-ui, -apple-system, "Segoe UI", Roboto, sans-serif;
-  background: linear-gradient(180deg, #0b2254 0%, #09152e 45%, #071024 100%) !important;
+  min-height: 100vh;
+  font-family: "Segoe UI", system-ui, -apple-system, Roboto, sans-serif;
   color: var(--text) !important;
+  background-color: #134896 !important;
+  background-image:
+    linear-gradient(180deg, rgba(6, 15, 36, 0.60) 0%, rgba(10, 30, 70, 0.68) 55%, rgba(6, 13, 30, 0.90) 100%),
+    url("../img/fondo_nubes.jpg") !important;
+  background-size: cover !important;
+  background-position: center top !important;
+  background-attachment: fixed !important;
+  overflow-x: hidden;
 }
 
-header, nav, .navbar, .nav, .topbar, .menu {
-  display: flex !important;
-  flex-wrap: wrap !important;
-  align-items: center !important;
-  justify-content: space-between !important;
-  gap: 12px 20px !important;
-  padding: 14px 24px !important;
-  background: rgba(11, 25, 54, 0.95) !important;
-  border-bottom: 1px solid var(--border) !important;
-}
-
-header ul, nav ul, .navbar ul, .nav ul, .menu ul {
-  list-style: none !important;
-  margin: 0 !important;
-  padding: 0 !important;
+/* Barra superior horizontal */
+.navbar, .nubes-topbar {
   display: flex !important;
   flex-direction: row !important;
   flex-wrap: wrap !important;
   align-items: center !important;
-  gap: 6px 14px !important;
+  justify-content: space-between !important;
+  gap: 12px 24px !important;
+  padding: 14px 36px !important;
+  background: rgba(7, 17, 39, 0.86) !important;
+  backdrop-filter: blur(8px);
+  border-bottom: 1px solid rgba(255, 255, 255, 0.12) !important;
 }
 
-header li, nav li, .navbar li, .nav li, .menu li {
+.nav-links, #navMenu {
+  display: flex !important;
+  flex-direction: row !important;
+  flex-wrap: wrap !important;
+  align-items: center !important;
+  justify-content: center !important;
+  list-style: none !important;
+  margin: 0 !important;
+  padding: 0 !important;
+  gap: 6px 16px !important;
+}
+
+.nav-links li, #navMenu li {
   list-style: none !important;
   display: inline-flex !important;
   align-items: center !important;
@@ -52,45 +61,136 @@ header li, nav li, .navbar li, .nav li, .menu li {
   padding: 0 !important;
 }
 
-header a, nav a, .navbar a, .nav a, .menu a {
-  display: inline-flex !important;
-  align-items: center !important;
-  white-space: nowrap !important;
-  color: var(--text) !important;
+.nav-links a, #navMenu a, .navbar a, .nubes-topbar a {
+  color: #ffffff !important;
+  text-decoration: none !important;
+  font-size: 0.95rem;
   font-weight: 500;
-  padding: 7px 14px !important;
+  padding: 6px 13px !important;
   border-radius: 999px !important;
-  text-decoration: none;
+  white-space: nowrap !important;
+  transition: background 0.15s ease;
 }
 
-header a:hover, nav a:hover, .navbar a:hover, .nav a:hover, .menu a:hover {
-  background: rgba(37, 99, 235, 0.35) !important;
+.nav-links a:hover, #navMenu a:hover, .navbar a:hover, .nubes-topbar a:hover {
+  background: rgba(255, 255, 255, 0.14) !important;
 }
 
-main, .container, .wrapper, section, article, .card, .tarjeta {
+/* Contenedores y secciones */
+.inicio-grid-bg, .section-container, .nubes-hero, .nubes-grid {
   width: 100%;
-  max-width: 1160px !important;
+  max-width: 1260px !important;
   margin-left: auto !important;
   margin-right: auto !important;
-  overflow-wrap: break-word !important;
-  word-wrap: break-word !important;
+  padding-left: 24px !important;
+  padding-right: 24px !important;
 }
 
-p, h1, h2, h3, h4, div, span {
-  overflow-wrap: break-word !important;
-  word-wrap: break-word !important;
+.hero {
+  max-width: 1260px !important;
+  margin: 0 auto !important;
+  padding: 36px 24px 24px 24px !important;
 }
 
-button, .btn, input[type="submit"], a.button {
-  background: var(--accent) !important;
+.hero-content {
+  max-width: 820px;
+}
+
+.hero-buttons {
+  display: flex !important;
+  flex-wrap: wrap !important;
+  gap: 12px !important;
+  margin-top: 20px !important;
+}
+
+h1, h2, h3, h4 {
   color: #ffffff !important;
-  border: 1px solid rgba(255, 255, 255, 0.14) !important;
+  margin-top: 0;
+}
+
+p, li {
+  color: var(--muted);
+  line-height: 1.55;
+}
+
+/* Grillas de tarjetas */
+.cards-grid, .nubes-grid {
+  display: grid !important;
+  grid-template-columns: repeat(auto-fill, minmax(290px, 1fr)) !important;
+  gap: 20px !important;
+  margin-top: 16px !important;
+}
+
+/* Tarjetas en index y detalle_tema */
+article.card, .card, .nubes-card {
+  position: relative !important;
+  background: var(--surface) !important;
+  border: 1px solid var(--border) !important;
+  border-top: 3px solid var(--accent, #38bdf8) !important;
+  border-radius: 16px !important;
+  padding: 20px 22px !important;
+  box-shadow: 0 12px 28px rgba(0, 0, 0, 0.35);
+  transition: transform 0.15s ease, background 0.15s ease, border-color 0.15s ease;
+}
+
+article.card:hover, .card:hover, .nubes-card:hover {
+  transform: translateY(-3px);
+  background: var(--surface-alt) !important;
+  border-color: var(--accent, #38bdf8) !important;
+}
+
+.card-header {
+  display: flex !important;
+  align-items: center !important;
+  justify-content: space-between !important;
+  gap: 10px !important;
+  margin-bottom: 10px !important;
+}
+
+.card-details {
+  list-style: none !important;
+  margin: 12px 0 0 0 !important;
+  padding: 0 !important;
+  display: flex !important;
+  flex-direction: column !important;
+  gap: 6px !important;
+}
+
+/* Pildoras y botones */
+.hero-buttons a, .hero-buttons button,
+article.card a[class*="btn"], article.card a[class*="pill"],
+.nubes-card a, button, .btn, input[type="submit"] {
+  display: inline-flex !important;
+  align-items: center !important;
+  gap: 6px;
   border-radius: 999px !important;
   padding: 8px 16px !important;
+  font-size: 0.9rem;
   font-weight: 600;
+  text-decoration: none !important;
   cursor: pointer;
+  border: 1px solid rgba(255, 255, 255, 0.22) !important;
+  background: rgba(14, 116, 144, 0.78) !important;
+  color: #ffffff !important;
 }
 
-button:hover, .btn:hover, input[type="submit"]:hover, a.button:hover {
-  background: var(--accent-hover) !important;
+.hero-buttons a:hover, .hero-buttons button:hover,
+.nubes-card a:hover, button:hover, .btn:hover {
+  background: var(--accent, #0284c7) !important;
+  color: #061326 !important;
+}
+
+input[type="search"], input[type="text"], select {
+  background: rgba(7, 15, 34, 0.92) !important;
+  color: #ffffff !important;
+  border: 1px solid var(--border) !important;
+  border-radius: 999px !important;
+  padding: 9px 16px !important;
+}
+
+/* Imagenes dentro de tarjetas */
+article.card img, .card img, .nubes-card img {
+  max-width: 100%;
+  border-radius: 10px;
+  border: 1px solid rgba(255, 255, 255, 0.28);
 }

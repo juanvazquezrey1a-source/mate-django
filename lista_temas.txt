@@ -1,0 +1,1004 @@
+[
+  {
+    "slug": "numeros-naturales",
+    "categoria": "aritmetica",
+    "titulo": "Números naturales",
+    "imagen": "conicas/img/numeros-naturales.png"
+  },
+  {
+    "slug": "numeros-enteros",
+    "categoria": "aritmetica",
+    "titulo": "Números enteros",
+    "imagen": "conicas/img/numeros-enteros.png"
+  },
+  {
+    "slug": "numeros-positivos-y-negativos",
+    "categoria": "aritmetica",
+    "titulo": "Números positivos y negativos",
+    "imagen": "conicas/img/numeros-positivos-y-negativos.png"
+  },
+  {
+    "slug": "valor-posicional",
+    "categoria": "aritmetica",
+    "titulo": "Valor posicional",
+    "imagen": "conicas/img/valor-posicional.png"
+  },
+  {
+    "slug": "unidades-decenas-y-centenas",
+    "categoria": "aritmetica",
+    "titulo": "Unidades, decenas y centenas",
+    "imagen": "conicas/img/unidades-decenas-y-centenas.png"
+  },
+  {
+    "slug": "lectura-y-escritura-de-numeros",
+    "categoria": "aritmetica",
+    "titulo": "Lectura y escritura de números",
+    "imagen": "conicas/img/lectura-y-escritura-de-numeros.png"
+  },
+  {
+    "slug": "comparacion-de-numeros",
+    "categoria": "aritmetica",
+    "titulo": "Comparación de números",
+    "imagen": "conicas/img/comparacion-de-numeros.png"
+  },
+  {
+    "slug": "orden-de-numeros",
+    "categoria": "aritmetica",
+    "titulo": "Orden de números",
+    "imagen": "conicas/img/orden-de-numeros.png"
+  },
+  {
+    "slug": "suma",
+    "categoria": "aritmetica",
+    "titulo": "Suma",
+    "imagen": "conicas/img/suma.png"
+  },
+  {
+    "slug": "resta",
+    "categoria": "aritmetica",
+    "titulo": "Resta",
+    "imagen": "conicas/img/resta.png"
+  },
+  {
+    "slug": "multiplicacion",
+    "categoria": "aritmetica",
+    "titulo": "Multiplicación",
+    "imagen": "conicas/img/multiplicacion.png"
+  },
+  {
+    "slug": "division",
+    "categoria": "aritmetica",
+    "titulo": "División",
+    "imagen": "conicas/img/division.png"
+  },
+  {
+    "slug": "operaciones-combinadas",
+    "categoria": "aritmetica",
+    "titulo": "Operaciones combinadas",
+    "imagen": "conicas/img/operaciones-combinadas.png"
+  },
+  {
+    "slug": "jerarquia-de-operaciones",
+    "categoria": "aritmetica",
+    "titulo": "Jerarquía de operaciones",
+    "imagen": "conicas/img/jerarquia-de-operaciones.png"
+  },
+  {
+    "slug": "propiedades-de-las-operaciones",
+    "categoria": "aritmetica",
+    "titulo": "Propiedades de las operaciones",
+    "imagen": "conicas/img/propiedades-de-las-operaciones.png"
+  },
+  {
+    "slug": "calculo-mental",
+    "categoria": "aritmetica",
+    "titulo": "Cálculo mental",
+    "imagen": "conicas/img/calculo-mental.png"
+  },
+  {
+    "slug": "estimacion",
+    "categoria": "aritmetica",
+    "titulo": "Estimación",
+    "imagen": "conicas/img/estimacion.png"
+  },
+  {
+    "slug": "multiplos",
+    "categoria": "aritmetica",
+    "titulo": "Múltiplos",
+    "imagen": "conicas/img/multiplos.png"
+  },
+  {
+    "slug": "divisores",
+    "categoria": "aritmetica",
+    "titulo": "Divisores",
+    "imagen": "conicas/img/divisores.png"
+  },
+  {
+    "slug": "numeros-primos-y-compuestos",
+    "categoria": "aritmetica",
+    "titulo": "Números primos y compuestos",
+    "imagen": "conicas/img/numeros-primos-y-compuestos.png"
+  },
+  {
+    "slug": "maximo-comun-divisor-mcd",
+    "categoria": "aritmetica",
+    "titulo": "Máximo común divisor (MCD)",
+    "imagen": "conicas/img/maximo-comun-divisor-mcd.png"
+  },
+  {
+    "slug": "minimo-comun-multiplo-mcm",
+    "categoria": "aritmetica",
+    "titulo": "Mínimo común múltiplo (MCM)",
+    "imagen": "conicas/img/minimo-comun-multiplo-mcm.png"
+  },
+  {
+    "slug": "concepto-de-fraccion",
+    "categoria": "fracciones_decimales",
+    "titulo": "Concepto de fracción",
+    "imagen": "conicas/img/concepto-de-fraccion.png"
+  },
+  {
+    "slug": "tipos-de-fracciones",
+    "categoria": "fracciones_decimales",
+    "titulo": "Tipos de fracciones",
+    "imagen": "conicas/img/tipos-de-fracciones.png"
+  },
+  {
+    "slug": "fracciones-equivalentes",
+    "categoria": "fracciones_decimales",
+    "titulo": "Fracciones equivalentes",
+    "imagen": "conicas/img/fracciones-equivalentes.png"
+  },
+  {
+    "slug": "simplificacion-de-fracciones",
+    "categoria": "fracciones_decimales",
+    "titulo": "Simplificación de fracciones",
+    "imagen": "conicas/img/simplificacion-de-fracciones.png"
+  },
+  {
+    "slug": "comparacion-de-fracciones",
+    "categoria": "fracciones_decimales",
+    "titulo": "Comparación de fracciones",
+    "imagen": "conicas/img/comparacion-de-fracciones.png"
+  },
+  {
+    "slug": "suma-de-fracciones",
+    "categoria": "fracciones_decimales",
+    "titulo": "Suma de fracciones",
+    "imagen": "conicas/img/suma-de-fracciones.png"
+  },
+  {
+    "slug": "resta-de-fracciones",
+    "categoria": "fracciones_decimales",
+    "titulo": "Resta de fracciones",
+    "imagen": "conicas/img/resta-de-fracciones.png"
+  },
+  {
+    "slug": "multiplicacion-de-fracciones",
+    "categoria": "fracciones_decimales",
+    "titulo": "Multiplicación de fracciones",
+    "imagen": "conicas/img/multiplicacion-de-fracciones.png"
+  },
+  {
+    "slug": "division-de-fracciones",
+    "categoria": "fracciones_decimales",
+    "titulo": "División de fracciones",
+    "imagen": "conicas/img/division-de-fracciones.png"
+  },
+  {
+    "slug": "numeros-mixtos",
+    "categoria": "fracciones_decimales",
+    "titulo": "Números mixtos",
+    "imagen": "conicas/img/numeros-mixtos.png"
+  },
+  {
+    "slug": "numeros-decimales",
+    "categoria": "fracciones_decimales",
+    "titulo": "Números decimales",
+    "imagen": "conicas/img/numeros-decimales.png"
+  },
+  {
+    "slug": "suma-y-resta-de-decimales",
+    "categoria": "fracciones_decimales",
+    "titulo": "Suma y resta de decimales",
+    "imagen": "conicas/img/suma-y-resta-de-decimales.png"
+  },
+  {
+    "slug": "multiplicacion-de-decimales",
+    "categoria": "fracciones_decimales",
+    "titulo": "Multiplicación de decimales",
+    "imagen": "conicas/img/multiplicacion-de-decimales.png"
+  },
+  {
+    "slug": "division-de-decimales",
+    "categoria": "fracciones_decimales",
+    "titulo": "División de decimales",
+    "imagen": "conicas/img/division-de-decimales.png"
+  },
+  {
+    "slug": "conversion-de-fracciones-a-decimales",
+    "categoria": "fracciones_decimales",
+    "titulo": "Conversión de fracciones a decimales",
+    "imagen": "conicas/img/conversion-de-fracciones-a-decimales.png"
+  },
+  {
+    "slug": "conversion-de-decimales-a-fracciones",
+    "categoria": "fracciones_decimales",
+    "titulo": "Conversión de decimales a fracciones",
+    "imagen": "conicas/img/conversion-de-decimales-a-fracciones.png"
+  },
+  {
+    "slug": "porcentajes",
+    "categoria": "fracciones_decimales",
+    "titulo": "Porcentajes",
+    "imagen": "conicas/img/porcentajes.png"
+  },
+  {
+    "slug": "regla-de-tres",
+    "categoria": "fracciones_decimales",
+    "titulo": "Regla de tres",
+    "imagen": "conicas/img/regla-de-tres.png"
+  },
+  {
+    "slug": "unidades-de-longitud",
+    "categoria": "medidas",
+    "titulo": "Unidades de longitud",
+    "imagen": "conicas/img/unidades-de-longitud.png"
+  },
+  {
+    "slug": "unidades-de-masa",
+    "categoria": "medidas",
+    "titulo": "Unidades de masa",
+    "imagen": "conicas/img/unidades-de-masa.png"
+  },
+  {
+    "slug": "unidades-de-capacidad",
+    "categoria": "medidas",
+    "titulo": "Unidades de capacidad",
+    "imagen": "conicas/img/unidades-de-capacidad.png"
+  },
+  {
+    "slug": "unidades-de-tiempo",
+    "categoria": "medidas",
+    "titulo": "Unidades de tiempo",
+    "imagen": "conicas/img/unidades-de-tiempo.png"
+  },
+  {
+    "slug": "conversion-de-unidades",
+    "categoria": "medidas",
+    "titulo": "Conversión de unidades",
+    "imagen": "conicas/img/conversion-de-unidades.png"
+  },
+  {
+    "slug": "sistema-metrico-decimal",
+    "categoria": "medidas",
+    "titulo": "Sistema métrico decimal",
+    "imagen": "conicas/img/sistema-metrico-decimal.png"
+  },
+  {
+    "slug": "perimetro",
+    "categoria": "medidas",
+    "titulo": "Perímetro",
+    "imagen": "conicas/img/perimetro.png"
+  },
+  {
+    "slug": "area",
+    "categoria": "medidas",
+    "titulo": "Área",
+    "imagen": "conicas/img/area.png"
+  },
+  {
+    "slug": "volumen",
+    "categoria": "medidas",
+    "titulo": "Volumen",
+    "imagen": "conicas/img/volumen.png"
+  },
+  {
+    "slug": "temperatura",
+    "categoria": "medidas",
+    "titulo": "Temperatura",
+    "imagen": "conicas/img/temperatura.png"
+  },
+  {
+    "slug": "escalas-de-medicion",
+    "categoria": "medidas",
+    "titulo": "Escalas de medición",
+    "imagen": "conicas/img/escalas-de-medicion.png"
+  },
+  {
+    "slug": "punto-recta-y-plano",
+    "categoria": "geometria",
+    "titulo": "Punto, recta y plano",
+    "imagen": "conicas/img/punto-recta-y-plano.png"
+  },
+  {
+    "slug": "rectas-paralelas-y-perpendiculares",
+    "categoria": "geometria",
+    "titulo": "Rectas paralelas y perpendiculares",
+    "imagen": "conicas/img/rectas-paralelas-y-perpendiculares.png"
+  },
+  {
+    "slug": "angulos",
+    "categoria": "geometria",
+    "titulo": "Ángulos",
+    "imagen": "conicas/img/angulos.png"
+  },
+  {
+    "slug": "tipos-de-angulos",
+    "categoria": "geometria",
+    "titulo": "Tipos de ángulos",
+    "imagen": "conicas/img/tipos-de-angulos.png"
+  },
+  {
+    "slug": "triangulos",
+    "categoria": "geometria",
+    "titulo": "Triángulos",
+    "imagen": "conicas/img/triangulos.png"
+  },
+  {
+    "slug": "cuadrilateros",
+    "categoria": "geometria",
+    "titulo": "Cuadriláteros",
+    "imagen": "conicas/img/cuadrilateros.png"
+  },
+  {
+    "slug": "poligonos",
+    "categoria": "geometria",
+    "titulo": "Polígonos",
+    "imagen": "conicas/img/poligonos.png"
+  },
+  {
+    "slug": "circunferencia",
+    "categoria": "geometria",
+    "titulo": "Circunferencia",
+    "imagen": "conicas/img/circunferencia.png"
+  },
+  {
+    "slug": "circulo",
+    "categoria": "geometria",
+    "titulo": "Círculo",
+    "imagen": "conicas/img/circulo.png"
+  },
+  {
+    "slug": "perimetro-de-figuras",
+    "categoria": "geometria",
+    "titulo": "Perímetro de figuras",
+    "imagen": "conicas/img/perimetro-de-figuras.png"
+  },
+  {
+    "slug": "area-de-figuras",
+    "categoria": "geometria",
+    "titulo": "Área de figuras",
+    "imagen": "conicas/img/area-de-figuras.png"
+  },
+  {
+    "slug": "cuerpos-geometricos",
+    "categoria": "geometria",
+    "titulo": "Cuerpos geométricos",
+    "imagen": "conicas/img/cuerpos-geometricos.png"
+  },
+  {
+    "slug": "prismas",
+    "categoria": "geometria",
+    "titulo": "Prismas",
+    "imagen": "conicas/img/prismas.png"
+  },
+  {
+    "slug": "piramides",
+    "categoria": "geometria",
+    "titulo": "Pirámides",
+    "imagen": "conicas/img/piramides.png"
+  },
+  {
+    "slug": "cilindros",
+    "categoria": "geometria",
+    "titulo": "Cilindros",
+    "imagen": "conicas/img/cilindros.png"
+  },
+  {
+    "slug": "conos",
+    "categoria": "geometria",
+    "titulo": "Conos",
+    "imagen": "conicas/img/conos.png"
+  },
+  {
+    "slug": "esferas",
+    "categoria": "geometria",
+    "titulo": "Esferas",
+    "imagen": "conicas/img/esferas.png"
+  },
+  {
+    "slug": "simetria",
+    "categoria": "geometria",
+    "titulo": "Simetría",
+    "imagen": "conicas/img/simetria.png"
+  },
+  {
+    "slug": "traslaciones",
+    "categoria": "geometria",
+    "titulo": "Traslaciones",
+    "imagen": "conicas/img/traslaciones.png"
+  },
+  {
+    "slug": "rotaciones",
+    "categoria": "geometria",
+    "titulo": "Rotaciones",
+    "imagen": "conicas/img/rotaciones.png"
+  },
+  {
+    "slug": "homotecia",
+    "categoria": "geometria",
+    "titulo": "Homotecia",
+    "imagen": "conicas/img/homotecia.png"
+  },
+  {
+    "slug": "congruencia",
+    "categoria": "geometria",
+    "titulo": "Congruencia",
+    "imagen": "conicas/img/congruencia.png"
+  },
+  {
+    "slug": "semejanza",
+    "categoria": "geometria",
+    "titulo": "Semejanza",
+    "imagen": "conicas/img/semejanza.png"
+  },
+  {
+    "slug": "teorema-de-pitagoras",
+    "categoria": "geometria",
+    "titulo": "Teorema de Pitágoras",
+    "imagen": "conicas/img/teorema-de-pitagoras.png"
+  },
+  {
+    "slug": "teorema-de-tales",
+    "categoria": "geometria",
+    "titulo": "Teorema de Tales",
+    "imagen": "conicas/img/teorema-de-tales.png"
+  },
+  {
+    "slug": "lenguaje-algebraico",
+    "categoria": "algebra",
+    "titulo": "Lenguaje algebraico",
+    "imagen": "conicas/img/lenguaje-algebraico.png"
+  },
+  {
+    "slug": "variables-y-constantes",
+    "categoria": "algebra",
+    "titulo": "Variables y constantes",
+    "imagen": "conicas/img/variables-y-constantes.png"
+  },
+  {
+    "slug": "expresiones-algebraicas",
+    "categoria": "algebra",
+    "titulo": "Expresiones algebraicas",
+    "imagen": "conicas/img/expresiones-algebraicas.png"
+  },
+  {
+    "slug": "terminos-semejantes",
+    "categoria": "algebra",
+    "titulo": "Términos semejantes",
+    "imagen": "conicas/img/terminos-semejantes.png"
+  },
+  {
+    "slug": "monomios",
+    "categoria": "algebra",
+    "titulo": "Monomios",
+    "imagen": "conicas/img/monomios.png"
+  },
+  {
+    "slug": "polinomios",
+    "categoria": "algebra",
+    "titulo": "Polinomios",
+    "imagen": "conicas/img/polinomios.png"
+  },
+  {
+    "slug": "suma-de-polinomios",
+    "categoria": "algebra",
+    "titulo": "Suma de polinomios",
+    "imagen": "conicas/img/suma-de-polinomios.png"
+  },
+  {
+    "slug": "resta-de-polinomios",
+    "categoria": "algebra",
+    "titulo": "Resta de polinomios",
+    "imagen": "conicas/img/resta-de-polinomios.png"
+  },
+  {
+    "slug": "multiplicacion-de-polinomios",
+    "categoria": "algebra",
+    "titulo": "Multiplicación de polinomios",
+    "imagen": "conicas/img/multiplicacion-de-polinomios.png"
+  },
+  {
+    "slug": "division-de-polinomios",
+    "categoria": "algebra",
+    "titulo": "División de polinomios",
+    "imagen": "conicas/img/division-de-polinomios.png"
+  },
+  {
+    "slug": "productos-notables",
+    "categoria": "algebra",
+    "titulo": "Productos notables",
+    "imagen": "conicas/img/productos-notables.png"
+  },
+  {
+    "slug": "factorizacion",
+    "categoria": "algebra",
+    "titulo": "Factorización",
+    "imagen": "conicas/img/factorizacion.png"
+  },
+  {
+    "slug": "leyes-de-los-exponentes",
+    "categoria": "algebra",
+    "titulo": "Leyes de los exponentes",
+    "imagen": "conicas/img/leyes-de-los-exponentes.png"
+  },
+  {
+    "slug": "radicales",
+    "categoria": "algebra",
+    "titulo": "Radicales",
+    "imagen": "conicas/img/radicales.png"
+  },
+  {
+    "slug": "ecuaciones-de-primer-grado",
+    "categoria": "algebra",
+    "titulo": "Ecuaciones de primer grado",
+    "imagen": "conicas/img/ecuaciones-de-primer-grado.png"
+  },
+  {
+    "slug": "ecuaciones-de-segundo-grado",
+    "categoria": "algebra",
+    "titulo": "Ecuaciones de segundo grado",
+    "imagen": "conicas/img/ecuaciones-de-segundo-grado.png"
+  },
+  {
+    "slug": "sistemas-de-ecuaciones",
+    "categoria": "algebra",
+    "titulo": "Sistemas de ecuaciones",
+    "imagen": "conicas/img/sistemas-de-ecuaciones.png"
+  },
+  {
+    "slug": "desigualdades",
+    "categoria": "algebra",
+    "titulo": "Desigualdades",
+    "imagen": "conicas/img/desigualdades.png"
+  },
+  {
+    "slug": "inecuaciones",
+    "categoria": "algebra",
+    "titulo": "Inecuaciones",
+    "imagen": "conicas/img/inecuaciones.png"
+  },
+  {
+    "slug": "valor-absoluto",
+    "categoria": "algebra",
+    "titulo": "Valor absoluto",
+    "imagen": "conicas/img/valor-absoluto.png"
+  },
+  {
+    "slug": "plano-cartesiano",
+    "categoria": "funciones_trig",
+    "titulo": "Plano cartesiano",
+    "imagen": "conicas/img/plano-cartesiano.png"
+  },
+  {
+    "slug": "pares-ordenados",
+    "categoria": "funciones_trig",
+    "titulo": "Pares ordenados",
+    "imagen": "conicas/img/pares-ordenados.png"
+  },
+  {
+    "slug": "relaciones-matematicas",
+    "categoria": "funciones_trig",
+    "titulo": "Relaciones matemáticas",
+    "imagen": "conicas/img/relaciones-matematicas.png"
+  },
+  {
+    "slug": "funciones",
+    "categoria": "funciones_trig",
+    "titulo": "Funciones",
+    "imagen": "conicas/img/funciones.png"
+  },
+  {
+    "slug": "dominio-y-rango",
+    "categoria": "funciones_trig",
+    "titulo": "Dominio y rango",
+    "imagen": "conicas/img/dominio-y-rango.png"
+  },
+  {
+    "slug": "funcion-lineal",
+    "categoria": "funciones_trig",
+    "titulo": "Función lineal",
+    "imagen": "conicas/img/funcion-lineal.png"
+  },
+  {
+    "slug": "funcion-afin",
+    "categoria": "funciones_trig",
+    "titulo": "Función afín",
+    "imagen": "conicas/img/funcion-afin.png"
+  },
+  {
+    "slug": "funcion-cuadratica",
+    "categoria": "funciones_trig",
+    "titulo": "Función cuadrática",
+    "imagen": "conicas/img/funcion-cuadratica.png"
+  },
+  {
+    "slug": "funcion-polinomica",
+    "categoria": "funciones_trig",
+    "titulo": "Función polinómica",
+    "imagen": "conicas/img/funcion-polinomica.png"
+  },
+  {
+    "slug": "funcion-racional",
+    "categoria": "funciones_trig",
+    "titulo": "Función racional",
+    "imagen": "conicas/img/funcion-racional.png"
+  },
+  {
+    "slug": "funcion-exponencial",
+    "categoria": "funciones_trig",
+    "titulo": "Función exponencial",
+    "imagen": "conicas/img/funcion-exponencial.png"
+  },
+  {
+    "slug": "funcion-logaritmica",
+    "categoria": "funciones_trig",
+    "titulo": "Función logarítmica",
+    "imagen": "conicas/img/funcion-logaritmica.png"
+  },
+  {
+    "slug": "funciones-trigonometricas",
+    "categoria": "funciones_trig",
+    "titulo": "Funciones trigonométricas",
+    "imagen": "conicas/img/funciones-trigonometricas.png"
+  },
+  {
+    "slug": "interpretacion-de-graficas",
+    "categoria": "funciones_trig",
+    "titulo": "Interpretación de gráficas",
+    "imagen": "conicas/img/interpretacion-de-graficas.png"
+  },
+  {
+    "slug": "conceptos-de-trigonometria",
+    "categoria": "funciones_trig",
+    "titulo": "Conceptos de trigonometría",
+    "imagen": "conicas/img/conceptos-de-trigonometria.png"
+  },
+  {
+    "slug": "seno",
+    "categoria": "funciones_trig",
+    "titulo": "Seno",
+    "imagen": "conicas/img/seno.png"
+  },
+  {
+    "slug": "coseno",
+    "categoria": "funciones_trig",
+    "titulo": "Coseno",
+    "imagen": "conicas/img/coseno.png"
+  },
+  {
+    "slug": "tangente",
+    "categoria": "funciones_trig",
+    "titulo": "Tangente",
+    "imagen": "conicas/img/tangente.png"
+  },
+  {
+    "slug": "funciones-trigonometricas-inversas",
+    "categoria": "funciones_trig",
+    "titulo": "Funciones trigonométricas inversas",
+    "imagen": "conicas/img/funciones-trigonometricas-inversas.png"
+  },
+  {
+    "slug": "identidades-trigonometricas",
+    "categoria": "funciones_trig",
+    "titulo": "Identidades trigonométricas",
+    "imagen": "conicas/img/identidades-trigonometricas.png"
+  },
+  {
+    "slug": "resolucion-de-triangulos",
+    "categoria": "funciones_trig",
+    "titulo": "Resolución de triángulos",
+    "imagen": "conicas/img/resolucion-de-triangulos.png"
+  },
+  {
+    "slug": "ley-de-senos",
+    "categoria": "funciones_trig",
+    "titulo": "Ley de senos",
+    "imagen": "conicas/img/ley-de-senos.png"
+  },
+  {
+    "slug": "ley-de-cosenos",
+    "categoria": "funciones_trig",
+    "titulo": "Ley de cosenos",
+    "imagen": "conicas/img/ley-de-cosenos.png"
+  },
+  {
+    "slug": "circunferencia-unitaria",
+    "categoria": "funciones_trig",
+    "titulo": "Circunferencia unitaria",
+    "imagen": "conicas/img/circunferencia-unitaria.png"
+  },
+  {
+    "slug": "recoleccion-de-datos",
+    "categoria": "estadistica_prob",
+    "titulo": "Recolección de datos",
+    "imagen": "conicas/img/recoleccion-de-datos.png"
+  },
+  {
+    "slug": "organizacion-de-datos",
+    "categoria": "estadistica_prob",
+    "titulo": "Organización de datos",
+    "imagen": "conicas/img/organizacion-de-datos.png"
+  },
+  {
+    "slug": "tablas-de-frecuencia",
+    "categoria": "estadistica_prob",
+    "titulo": "Tablas de frecuencia",
+    "imagen": "conicas/img/tablas-de-frecuencia.png"
+  },
+  {
+    "slug": "graficas-de-barras",
+    "categoria": "estadistica_prob",
+    "titulo": "Gráficas de barras",
+    "imagen": "conicas/img/graficas-de-barras.png"
+  },
+  {
+    "slug": "graficas-circulares",
+    "categoria": "estadistica_prob",
+    "titulo": "Gráficas circulares",
+    "imagen": "conicas/img/graficas-circulares.png"
+  },
+  {
+    "slug": "histogramas",
+    "categoria": "estadistica_prob",
+    "titulo": "Histogramas",
+    "imagen": "conicas/img/histogramas.png"
+  },
+  {
+    "slug": "media-aritmetica",
+    "categoria": "estadistica_prob",
+    "titulo": "Media aritmética",
+    "imagen": "conicas/img/media-aritmetica.png"
+  },
+  {
+    "slug": "mediana",
+    "categoria": "estadistica_prob",
+    "titulo": "Mediana",
+    "imagen": "conicas/img/mediana.png"
+  },
+  {
+    "slug": "moda",
+    "categoria": "estadistica_prob",
+    "titulo": "Moda",
+    "imagen": "conicas/img/moda.png"
+  },
+  {
+    "slug": "rango-estadistico",
+    "categoria": "estadistica_prob",
+    "titulo": "Rango estadístico",
+    "imagen": "conicas/img/rango-estadistico.png"
+  },
+  {
+    "slug": "varianza",
+    "categoria": "estadistica_prob",
+    "titulo": "Varianza",
+    "imagen": "conicas/img/varianza.png"
+  },
+  {
+    "slug": "desviacion-estandar",
+    "categoria": "estadistica_prob",
+    "titulo": "Desviación estándar",
+    "imagen": "conicas/img/desviacion-estandar.png"
+  },
+  {
+    "slug": "cuartiles",
+    "categoria": "estadistica_prob",
+    "titulo": "Cuartiles",
+    "imagen": "conicas/img/cuartiles.png"
+  },
+  {
+    "slug": "diagramas-de-caja-y-bigotes",
+    "categoria": "estadistica_prob",
+    "titulo": "Diagramas de caja y bigotes",
+    "imagen": "conicas/img/diagramas-de-caja-y-bigotes.png"
+  },
+  {
+    "slug": "concepto-de-probabilidad",
+    "categoria": "estadistica_prob",
+    "titulo": "Concepto de probabilidad",
+    "imagen": "conicas/img/concepto-de-probabilidad.png"
+  },
+  {
+    "slug": "experimentos-aleatorios",
+    "categoria": "estadistica_prob",
+    "titulo": "Experimentos aleatorios",
+    "imagen": "conicas/img/experimentos-aleatorios.png"
+  },
+  {
+    "slug": "espacio-muestral",
+    "categoria": "estadistica_prob",
+    "titulo": "Espacio muestral",
+    "imagen": "conicas/img/espacio-muestral.png"
+  },
+  {
+    "slug": "eventos",
+    "categoria": "estadistica_prob",
+    "titulo": "Eventos",
+    "imagen": "conicas/img/eventos.png"
+  },
+  {
+    "slug": "probabilidad-simple",
+    "categoria": "estadistica_prob",
+    "titulo": "Probabilidad simple",
+    "imagen": "conicas/img/probabilidad-simple.png"
+  },
+  {
+    "slug": "probabilidad-compuesta",
+    "categoria": "estadistica_prob",
+    "titulo": "Probabilidad compuesta",
+    "imagen": "conicas/img/probabilidad-compuesta.png"
+  },
+  {
+    "slug": "regla-de-la-suma",
+    "categoria": "estadistica_prob",
+    "titulo": "Regla de la suma",
+    "imagen": "conicas/img/regla-de-la-suma.png"
+  },
+  {
+    "slug": "regla-de-la-multiplicacion",
+    "categoria": "estadistica_prob",
+    "titulo": "Regla de la multiplicación",
+    "imagen": "conicas/img/regla-de-la-multiplicacion.png"
+  },
+  {
+    "slug": "probabilidad-condicional",
+    "categoria": "estadistica_prob",
+    "titulo": "Probabilidad condicional",
+    "imagen": "conicas/img/probabilidad-condicional.png"
+  },
+  {
+    "slug": "permutaciones",
+    "categoria": "estadistica_prob",
+    "titulo": "Permutaciones",
+    "imagen": "conicas/img/permutaciones.png"
+  },
+  {
+    "slug": "combinaciones",
+    "categoria": "estadistica_prob",
+    "titulo": "Combinaciones",
+    "imagen": "conicas/img/combinaciones.png"
+  },
+  {
+    "slug": "sucesiones",
+    "categoria": "calculo_lineal",
+    "titulo": "Sucesiones",
+    "imagen": "conicas/img/sucesiones.png"
+  },
+  {
+    "slug": "series-numericas",
+    "categoria": "calculo_lineal",
+    "titulo": "Series numéricas",
+    "imagen": "conicas/img/series-numericas.png"
+  },
+  {
+    "slug": "progresiones-aritmeticas",
+    "categoria": "calculo_lineal",
+    "titulo": "Progresiones aritméticas",
+    "imagen": "conicas/img/progresiones-aritmeticas.png"
+  },
+  {
+    "slug": "progresiones-geometricas",
+    "categoria": "calculo_lineal",
+    "titulo": "Progresiones geométricas",
+    "imagen": "conicas/img/progresiones-geometricas.png"
+  },
+  {
+    "slug": "limites",
+    "categoria": "calculo_lineal",
+    "titulo": "Límites",
+    "imagen": "conicas/img/limites.png"
+  },
+  {
+    "slug": "continuidad",
+    "categoria": "calculo_lineal",
+    "titulo": "Continuidad",
+    "imagen": "conicas/img/continuidad.png"
+  },
+  {
+    "slug": "derivadas",
+    "categoria": "calculo_lineal",
+    "titulo": "Derivadas",
+    "imagen": "conicas/img/derivadas.png"
+  },
+  {
+    "slug": "reglas-de-derivacion",
+    "categoria": "calculo_lineal",
+    "titulo": "Reglas de derivación",
+    "imagen": "conicas/img/reglas-de-derivacion.png"
+  },
+  {
+    "slug": "aplicaciones-de-las-derivadas",
+    "categoria": "calculo_lineal",
+    "titulo": "Aplicaciones de las derivadas",
+    "imagen": "conicas/img/aplicaciones-de-las-derivadas.png"
+  },
+  {
+    "slug": "integrales",
+    "categoria": "calculo_lineal",
+    "titulo": "Integrales",
+    "imagen": "conicas/img/integrales.png"
+  },
+  {
+    "slug": "integrales-definidas",
+    "categoria": "calculo_lineal",
+    "titulo": "Integrales definidas",
+    "imagen": "conicas/img/integrales-definidas.png"
+  },
+  {
+    "slug": "integrales-indefinidas",
+    "categoria": "calculo_lineal",
+    "titulo": "Integrales indefinidas",
+    "imagen": "conicas/img/integrales-indefinidas.png"
+  },
+  {
+    "slug": "numeros-complejos",
+    "categoria": "calculo_lineal",
+    "titulo": "Números complejos",
+    "imagen": "conicas/img/numeros-complejos.png"
+  },
+  {
+    "slug": "vectores",
+    "categoria": "calculo_lineal",
+    "titulo": "Vectores",
+    "imagen": "conicas/img/vectores.png"
+  },
+  {
+    "slug": "matrices",
+    "categoria": "calculo_lineal",
+    "titulo": "Matrices",
+    "imagen": "conicas/img/matrices.png"
+  },
+  {
+    "slug": "determinantes",
+    "categoria": "calculo_lineal",
+    "titulo": "Determinantes",
+    "imagen": "conicas/img/determinantes.png"
+  },
+  {
+    "slug": "sistemas-de-ecuaciones-matriciales",
+    "categoria": "calculo_lineal",
+    "titulo": "Sistemas de ecuaciones matriciales",
+    "imagen": "conicas/img/sistemas-de-ecuaciones-matriciales.png"
+  },
+  {
+    "slug": "geometria-analitica",
+    "categoria": "analitica",
+    "titulo": "Geometría analítica",
+    "imagen": "conicas/img/geometria-analitica.png"
+  },
+  {
+    "slug": "recta",
+    "categoria": "analitica",
+    "titulo": "Recta",
+    "imagen": "conicas/img/recta.png"
+  },
+  {
+    "slug": "parabola",
+    "categoria": "analitica",
+    "titulo": "Parábola",
+    "imagen": "conicas/img/parabola.png"
+  },
+  {
+    "slug": "elipse",
+    "categoria": "analitica",
+    "titulo": "Elipse",
+    "imagen": "conicas/img/elipse.png"
+  },
+  {
+    "slug": "hiperbola",
+    "categoria": "analitica",
+    "titulo": "Hipérbola",
+    "imagen": "conicas/img/hiperbola.png"
+  }
+]
